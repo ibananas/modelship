@@ -1,0 +1,384 @@
+{
+  "api_version": "1",
+  "examples": [
+    {
+      "name": "info-bound-to-actual-tls-spki",
+      "operation_id": "getInfo",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "capabilities": ["info"],
+        "node_id": "node_21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
+        "node_public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+        "tls_spki_sha256": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+        "key_generation": 7,
+        "expires_at": "2027-01-01T00:00:00.000Z",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "proof": "d7AWyzFeGU2kxYnFWNDBRV5kAz8cmRbd5f8DWUxl1q8kwUn4yh7GoBNaocq_Cgm0IHnI_OJS83W_2xxJe-zNAw"
+      }
+    },
+    {
+      "name": "auth-challenge-created",
+      "operation_id": "createAuthChallenge",
+      "status": 201,
+      "document": {
+        "api_version": "1",
+        "challenge_id": "chl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+        "key_generation": 7,
+        "expires_at": "2026-10-30T08:01:00.000Z",
+        "server_node_id": "node_21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
+        "tls_spki_sha256": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf"
+      }
+    },
+    {
+      "name": "auth-session-created",
+      "operation_id": "createAuthSession",
+      "status": 201,
+      "document": {
+        "api_version": "1",
+        "session_id": "ses_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "access_token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "revoke_token": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expires_at": "2026-11-29T08:00:00.000Z",
+        "key_generation": 7
+      }
+    },
+    {
+      "name": "auth-session-revoked",
+      "operation_id": "revokeAuthSession",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "session_id": "ses_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "result": "revoked"
+      }
+    },
+    {
+      "name": "auth-rate-limited",
+      "operation_id": "createAuthChallenge",
+      "status": 429,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "The authentication request rate limit was exceeded.",
+          "retryable": true,
+          "retry_after_seconds": 60,
+          "details": {
+            "scope": "observed_ip",
+            "limit": 10,
+            "window_seconds": 60
+          }
+        }
+      }
+    },
+    {
+      "name": "auth-challenge-expired",
+      "operation_id": "createAuthSession",
+      "status": 401,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "AUTH_EXPIRED",
+          "message": "The authentication challenge has expired.",
+          "retryable": false,
+          "retry_after_seconds": null,
+          "details": {
+            "challenge_id": "chl_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          }
+        }
+      }
+    },
+    {
+      "name": "auth-challenge-replayed",
+      "operation_id": "createAuthSession",
+      "status": 401,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "AUTH_INVALID",
+          "message": "The authentication challenge has already been used.",
+          "retryable": false,
+          "retry_after_seconds": null,
+          "details": {
+            "challenge_id": "chl_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          }
+        }
+      }
+    },
+    {
+      "name": "catalog-page-bound-to-set-digest",
+      "operation_id": "listModels",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "items": [
+          {
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "name": "bert-base-uncased",
+            "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+            "resolved_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+            "size_bytes": 123456,
+            "file_count": 2,
+            "origin": {
+              "source": "huggingface",
+              "repo": "google-bert/bert-base-uncased"
+            }
+          }
+        ],
+        "next_cursor": "cursor_model_id_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "set_digest": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "name": "catalog-invalid-cursor",
+      "operation_id": "listModels",
+      "status": 400,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "INVALID_CURSOR",
+          "message": "The catalog cursor does not match the current result set.",
+          "retryable": false,
+          "retry_after_seconds": null,
+          "details": {
+            "reason": "set_digest_mismatch"
+          }
+        }
+      }
+    },
+    {
+      "name": "export-persisted-before-preparation",
+      "operation_id": "createExport",
+      "status": 202,
+      "document": {
+        "api_version": "1",
+        "export_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "preparing",
+        "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "content_digest": null,
+        "file_count": null,
+        "size_bytes": null,
+        "progress": {"bytes_total":null,"bytes_completed":0,"files_total":null,"files_completed":0},
+        "expires_at": "2026-10-30T08:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "export-ready-status",
+      "operation_id": "getExport",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "export_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "ready",
+        "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+        "file_count": 2,
+        "size_bytes": 5,
+        "progress": {"bytes_total":5,"bytes_completed":5,"files_total":2,"files_completed":2},
+        "expires_at": "2026-10-31T08:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "export-manifest-page",
+      "operation_id": "getExportManifest",
+      "status": 200,
+      "document": {
+        "schema_version": "1",
+        "operation_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "page_index": 1,
+        "final_page": true,
+        "total_files": 2,
+        "total_size_bytes": 5,
+        "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+        "page_digest": "ef12ef229af51cbc401ab138e0fa367cbff6648bc7f282eecdf56c9038c7fa7a",
+        "items": [
+          {
+            "file_index": 1,
+            "relative_path": "weights/model.bin",
+            "size_bytes": 3,
+            "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+          }
+        ]
+      }
+    },
+    {
+      "name": "download-full-file",
+      "operation_id": "downloadExportFile",
+      "status": 200,
+      "headers": {
+        "ETag": "\"sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\""
+      },
+      "body_hex": "7b7d"
+    },
+    {
+      "name": "download-resumed-range",
+      "operation_id": "downloadExportFile",
+      "status": 206,
+      "headers": {
+        "ETag": "\"sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\"",
+        "Content-Range": "bytes 1-2/3"
+      },
+      "body_hex": "6263"
+    },
+    {
+      "name": "download-range-not-satisfiable",
+      "operation_id": "downloadExportFile",
+      "status": 416,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "TRANSFER_RANGE_NOT_SATISFIABLE",
+          "message": "The requested offset is outside the immutable export file.",
+          "retryable": false,
+          "retry_after_seconds": null,
+          "details": {"file_index":1,"requested_offset":4,"size_bytes":3}
+        }
+      }
+    },
+    {
+      "name": "export-release-idempotent",
+      "operation_id": "releaseExport",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "export_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "released",
+        "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+        "file_count": 2,
+        "size_bytes": 5,
+        "progress": {"bytes_total":5,"bytes_completed":5,"files_total":2,"files_completed":2},
+        "expires_at": "2026-10-31T08:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "export-expired",
+      "operation_id": "getExport",
+      "status": 410,
+      "document": {
+        "api_version": "1",
+        "error": {
+          "code": "TRANSFER_EXPIRED",
+          "message": "The export lease has expired.",
+          "retryable": false,
+          "retry_after_seconds": null,
+          "details": {"export_id":"exp_01ARZ3NDEKTSV4RRFFQ69G5FAV"}
+        }
+      }
+    },
+    {
+      "name": "transfer-placeholder-before-receive-task",
+      "operation_id": "createTransfer",
+      "status": 201,
+      "document": {
+        "api_version": "1",
+        "transfer_id": "xfr_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "awaiting_manifest",
+        "receive_task_id": null,
+        "durable_offsets": [],
+        "next_cursor": null,
+        "receipt": null,
+        "expires_at": "2026-10-30T08:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "commit-receipt-after-atomic-publish",
+      "operation_id": "commitTransfer",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "transfer_id": "xfr_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "state": "completed",
+        "receive_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "durable_offsets": [{"file_index":0,"durable_offset":2,"completed":true},{"file_index":1,"durable_offset":3,"completed":true}],
+        "next_cursor": null,
+        "receipt": {"operation_id":"op_01ARZ3NDEKTSV4RRFFQ69G5FAV","receive_task_id":"tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV","model_id":"mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV","content_digest":"f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a","committed_at":"2026-10-29T08:02:00.000Z"},
+        "expires_at": "2026-10-30T08:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "offset-conflict",
+      "operation_id": "uploadTransferChunk",
+      "status": 409,
+      "document": {"api_version":"1","error":{"code":"TRANSFER_OFFSET_CONFLICT","message":"The requested chunk does not match the durable offset.","retryable":false,"retry_after_seconds":null,"details":{"file_index":1,"durable_offset":8388608}}}
+    },
+    {
+      "name": "transfer-reclaimed-by-owner",
+      "operation_id": "reclaimTransfer",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "transfer_id": "xfr_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "state": "receiving",
+        "receive_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "durable_offsets": [{"file_index":0,"durable_offset":2,"completed":true},{"file_index":1,"durable_offset":1,"completed":false}],
+        "next_cursor": null,
+        "receipt": null,
+        "expires_at": "2026-10-30T09:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "transfer-canceled-before-commit",
+      "operation_id": "cancelTransfer",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "transfer_id": "xfr_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "state": "canceled",
+        "receive_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "durable_offsets": [{"file_index":0,"durable_offset":2,"completed":true},{"file_index":1,"durable_offset":1,"completed":false}],
+        "next_cursor": null,
+        "receipt": null,
+        "expires_at": "2026-10-30T09:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "commit-response-lost-reconciled-by-receipt",
+      "operation_id": "getTransfer",
+      "status": 200,
+      "document": {
+        "api_version": "1",
+        "transfer_id": "xfr_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+        "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+        "state": "completed",
+        "receive_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+        "durable_offsets": [{"file_index":0,"durable_offset":2,"completed":true},{"file_index":1,"durable_offset":3,"completed":true}],
+        "next_cursor": null,
+        "receipt": {"operation_id":"op_01ARZ3NDEKTSV4RRFFQ69G5FAY","receive_task_id":"tsk_01ARZ3NDEKTSV4RRFFQ69G5FAY","model_id":"mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY","content_digest":"f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a","committed_at":"2026-10-29T08:03:00.000Z"},
+        "expires_at": "2026-10-30T09:00:00.000Z",
+        "error": null
+      }
+    },
+    {
+      "name": "transfer-payload-space-insufficient",
+      "operation_id": "uploadTransferChunk",
+      "status": 507,
+      "document": {"api_version":"1","error":{"code":"TRANSFER_STORAGE_LIMIT","message":"The transfer does not have enough payload space for this chunk.","retryable":true,"retry_after_seconds":null,"details":{"resource":"payload","required_bytes":8388608,"available_bytes":4194304}}}
+    },
+    {
+      "name": "transfer-metadata-space-insufficient",
+      "operation_id": "createTransfer",
+      "status": 507,
+      "document": {"api_version":"1","error":{"code":"TRANSFER_STORAGE_LIMIT","message":"The transfer does not have enough metadata space to reserve its indexes and receipt.","retryable":true,"retry_after_seconds":null,"details":{"resource":"metadata","required_bytes":1048576,"available_bytes":524288}}}
+    },
+    {
+      "name": "capability-not-yet-enabled",
+      "operation_id": "createTransfer",
+      "status": 501,
+      "document": {"api_version":"1","error":{"code":"REMOTE_CAPABILITY_UNAVAILABLE","message":"The upload capability is not enabled by this peer version.","retryable":false,"retry_after_seconds":null,"details":{"required_capability":"upload"}}}
+    }
+  ]
+}

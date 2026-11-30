@@ -1,0 +1,589 @@
+{
+  "schema_version": "1",
+  "environment": "packaging/qa-x86_64/run-qa.sh; linux/amd64; Docker network=none",
+  "result_policy": "Every referenced gate must pass in the same make check invocation before this manifest is reported as PASS.",
+  "requirements": [
+    {
+      "id": "R01",
+      "scenario": "first and concurrent server start",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "ten_clients_start_one_private_daemon"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "scenario": "restart and explicit port conflict rules",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p24_server_lifecycle_is_serial_persistent_and_isolated_from_local_ipc"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "scenario": "identity TLS and key-generation persistence and rotation",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace plus current restart/reinstall PASS",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_multi_node_sessions_are_isolated_reused_revoked_and_identity_bound"
+        },
+        {
+          "path": "tools/phase29/first_use_e2e.py",
+          "symbol": "assert_current_state"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "scenario": "four-node credential isolation",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_multi_node_sessions_are_isolated_reused_revoked_and_identity_bound"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "scenario": "online offline repeated and all logout",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace plus current restart/reinstall PASS",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_multi_node_sessions_are_isolated_reused_revoked_and_identity_bound"
+        },
+        {
+          "path": "tools/phase29/first_use_e2e.py",
+          "symbol": "seed_remote_state"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "scenario": "logout and file or commit concurrency",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_cancel_and_revoke_before_commit_decision_prevent_publish"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_commit_decision_survives_cancel_revoke_and_destination_restart"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "scenario": "alias lifecycle and dynamic SOURCE",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 remote workflow and current restart/reinstall PASS",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_p25_p27_remote_auth_pull_and_push_workflow"
+        },
+        {
+          "path": "tools/phase29/first_use_e2e.py",
+          "symbol": "assert_current_state"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "scenario": "IP domain and multi-endpoint peer merge",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_multi_node_sessions_are_isolated_reused_revoked_and_identity_bound"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "scenario": "endpoint identity update and mismatch rejection",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_private_ca_and_reconnect_revalidate_tls_before_reusing_credentials"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "scenario": "direct and real TCP TLS passthrough",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:PASS P28 real offline TCP passthrough",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase28/operations_e2e.py",
+          "symbol": "test_tcp_tls_passthrough"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "scenario": "trust SPKI proof forwarding and reconnect",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p25_private_ca_and_reconnect_revalidate_tls_before_reusing_credentials"
+        },
+        {
+          "path": "crates/modelship-core/tests/remote_security_contract.rs",
+          "symbol": "ed25519_identity_vectors_match_the_frozen_contract"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "scenario": "old Hub grammar and alias collision",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-cli/tests/v1_parser.rs",
+          "symbol": "p25_list_and_show_scopes_do_not_change_local_or_hub_grammar"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "scenario": "remote pull and push without sender listener",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_remote_pull_streams_verifies_publishes_and_reuses_the_managed_object"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_push_needs_only_the_destination_listener_and_reconciles_receipts"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "scenario": "direct provenance remains separate from aliases",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 remote workflow",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_p25_p27_remote_auth_pull_and_push_workflow"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "scenario": "idempotence concurrency and content reuse",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p27_transfer_creation_is_idempotent_and_rejects_changed_parameters"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_remote_pull_streams_verifies_publishes_and_reuses_the_managed_object"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "scenario": "external source change special files and long preparation",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_external_export_cleanup_expiry_failure_and_restart_are_recoverable"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_queued_and_long_export_preparations_cancel_without_leaking_staging"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "scenario": "network and process interruption durable offsets",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_active_streams_revoke_rotate_stop_retry_fresh_and_restart_without_false_ready"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_lost_commit_response_restarts_and_retries_without_duplicate_publish"
+        }
+      ]
+    },
+    {
+      "id": "R18",
+      "scenario": "chunk replay offset hash and order validation",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_https_upload_replay_recovery_reclaim_and_space_guards_match_contract"
+        },
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p27_receive_progress_is_strictly_ordered_and_repairable"
+        }
+      ]
+    },
+    {
+      "id": "R19",
+      "scenario": "lost receipt retry restart and unbounded history count",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_lost_commit_response_restarts_and_retries_without_duplicate_publish"
+        },
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p27_completed_receipts_remain_indexed_and_do_not_impose_a_count_quota"
+        }
+      ]
+    },
+    {
+      "id": "R20",
+      "scenario": "receive cancel expiry and owner-only reclaim",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p27_reclaim_allows_only_the_owner_and_fresh_resets_precommit_progress"
+        }
+      ]
+    },
+    {
+      "id": "R21",
+      "scenario": "disk path atomicity and quota guards",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p27_https_upload_replay_recovery_reclaim_and_space_guards_match_contract"
+        }
+      ]
+    },
+    {
+      "id": "R22",
+      "scenario": "delete GC lease replace and retryable staging races",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace plus P7 task workflows",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_task_delete_workflows"
+        },
+        {
+          "path": "crates/modelship-daemon/src/v1.rs",
+          "symbol": "staging_gc_deletes_only_old_known_nonretryable_groups"
+        }
+      ]
+    },
+    {
+      "id": "R23",
+      "scenario": "1 1000 100000 files and separated permit budgets",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace and mixed-load gate",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p27_100000_file_transfer_and_receive_indexes_stay_bounded"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p28_mixed_remote_local_load_keeps_control_progress_rss_and_permits_bounded"
+        }
+      ]
+    },
+    {
+      "id": "R24",
+      "scenario": "TTY Plain JSON CI progress and interruption",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 progress E2E",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/progress_e2e.py",
+          "symbol": "test_p21_progress"
+        },
+        {
+          "path": "tools/phase5/nonfunctional.py",
+          "symbol": "test_v1_bounded_progress"
+        }
+      ]
+    },
+    {
+      "id": "R25",
+      "scenario": "first use, current restart/reinstall and unknown fingerprint refusal",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:p29-first-use-e2e and Registry zero-write rejection",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "Makefile",
+          "symbol": "p29-first-use-e2e:"
+        },
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "wrong_v2_fingerprint_is_rejected_without_repair"
+        }
+      ]
+    },
+    {
+      "id": "R26",
+      "scenario": "secret scanning path safety and no reverse execution",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:audit and security contract",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-core/tests/remote_security_contract.rs",
+          "symbol": "ed25519_identity_vectors_match_the_frozen_contract"
+        },
+        {
+          "path": "crates/modelship-core/src/v1/remote_manifest.rs",
+          "symbol": "validation_rejects_unsafe_paths_and_unbounded_pages"
+        }
+      ]
+    },
+    {
+      "id": "R27",
+      "scenario": "old and remote functionality coexist under mixed load",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:mixed-load and full make check",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p28_mixed_remote_local_load_keeps_control_progress_rss_and_permits_bounded"
+        },
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_p25_p27_remote_auth_pull_and_push_workflow"
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "scenario": "local commands work without a running remote server",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 and corrupt TLS isolation tests",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_help_examples"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "corrupt_tls_only_fails_remote_listener_and_local_commands_recover_after_repair"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "scenario": "remote startup TLS and credential failure stays isolated",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "corrupt_tls_on_restart_isolated_before_local_scheduler_and_listener_restore"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "scenario": "Hub and remote transfer run together",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:mixed-load gate",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p28_mixed_remote_local_load_keeps_control_progress_rss_and_permits_bounded"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "scenario": "local import and receive share content safely",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:mixed-load gate",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p28_mixed_remote_local_load_keeps_control_progress_rss_and_permits_bounded"
+        },
+        {
+          "path": "crates/modelship-core/src/v1/registry.rs",
+          "symbol": "p26_modelship_manifest_binding_completion_and_object_reuse_are_atomic"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "scenario": "old query special names short IDs alias and SOURCE coexist",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 short-ID and parser gates",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_p20_short_id_entrypoints"
+        },
+        {
+          "path": "crates/modelship-cli/tests/v1_parser.rs",
+          "symbol": "p25_list_and_show_scopes_do_not_change_local_or_hub_grammar"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "scenario": "watch cancel retry Ctrl-C and new task kinds coexist",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 and cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_tty_detach_handoff"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_active_streams_revoke_rotate_stop_retry_fresh_and_restart_without_false_ready"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "scenario": "remove task delete GC and export lease coexist",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 and cargo test --workspace",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_task_delete_workflows"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_https_export_manifest_range_owner_release_and_expiry_match_contract"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "scenario": "current home restart reinstallation and backup restore preserve data",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:first use/restart/reinstall and backup restore PASS",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase29/first_use_e2e.py",
+          "symbol": "assert_current_state"
+        },
+        {
+          "path": "tools/phase28/operations_e2e.py",
+          "symbol": "test_backup_restore"
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "scenario": "TTY Plain JSON JSONL and CI output remain bounded",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:P7 output and progress gates",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "tools/phase7/e2e.py",
+          "symbol": "test_output_mode_matrix"
+        },
+        {
+          "path": "tools/phase7/progress_e2e.py",
+          "symbol": "test_p21_progress"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "scenario": "stream saturation failure stop and logout keep control bounded",
+      "environment": "fixed-x86_64-network-none",
+      "evidence": "qa.log:mixed-load and active-stream gates",
+      "result": "pass_required",
+      "tests": [
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p28_mixed_remote_local_load_keeps_control_progress_rss_and_permits_bounded"
+        },
+        {
+          "path": "crates/modelship-daemon/tests/v1_control_plane.rs",
+          "symbol": "p26_active_streams_revoke_rotate_stop_retry_fresh_and_restart_without_false_ready"
+        }
+      ]
+    }
+  ],
+  "baseline": "current"
+}

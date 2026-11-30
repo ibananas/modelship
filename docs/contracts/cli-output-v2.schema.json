@@ -1,0 +1,2587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelship.dev/schemas/cli-output-v2.schema.json",
+  "title": "ModelShip CLI output contract v2",
+  "description": "Current CLI output v2 contract. Model lists and configuration use their dedicated v3 contracts; shared local definitions are included here.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/modelshipOverviewEnvelope"
+    },
+    {
+      "$ref": "#/$defs/modelAvailableEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskSubmittedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/importPlanEnvelope"
+    },
+    {
+      "$ref": "#/$defs/importSubmittedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/modelInfoEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskInfoEnvelope"
+    },
+    {
+      "$ref": "#/$defs/modelsRemovedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskListEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskActionEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskDeletePlanEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskDeletedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskSnapshotEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskCompletedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskFailedEnvelope"
+    },
+    {
+      "$ref": "#/$defs/taskCanceledEnvelope"
+    },
+    {
+      "$ref": "#/$defs/serverStatusEnvelope"
+    },
+    {
+      "$ref": "#/$defs/serverActionEnvelope"
+    },
+    {
+      "$ref": "#/$defs/loginResultEnvelope"
+    },
+    {
+      "$ref": "#/$defs/logoutResultEnvelope"
+    },
+    {
+      "$ref": "#/$defs/remoteListEnvelope"
+    },
+    {
+      "$ref": "#/$defs/remoteInfoEnvelope"
+    },
+    {
+      "$ref": "#/$defs/remoteActionEnvelope"
+    },
+    {
+      "$ref": "#/$defs/transferReceiptEnvelope"
+    },
+    {
+      "$ref": "#/$defs/errorEnvelope"
+    }
+  ],
+  "$defs": {
+    "schemaVersion": {
+      "const": "2"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^mdl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^node_[0-9a-f]{64}$"
+    },
+    "operationId": {
+      "type": "string",
+      "pattern": "^op_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "absolutePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^/"
+    },
+    "source": {
+      "enum": [
+        "modelscope",
+        "huggingface",
+        "local",
+        "modelship"
+      ]
+    },
+    "ownership": {
+      "enum": [
+        "managed",
+        "external"
+      ]
+    },
+    "taskKind": {
+      "enum": [
+        "pull",
+        "import",
+        "push",
+        "receive"
+      ]
+    },
+    "taskStatus": {
+      "enum": [
+        "queued",
+        "resolving",
+        "downloading",
+        "copying",
+        "uploading",
+        "receiving",
+        "committing",
+        "verifying",
+        "completed",
+        "failed",
+        "canceled"
+      ]
+    },
+    "modelState": {
+      "enum": [
+        "ready",
+        "queued",
+        "resolving",
+        "downloading",
+        "copying",
+        "uploading",
+        "receiving",
+        "committing",
+        "verifying",
+        "failed",
+        "removed",
+        "superseded"
+      ]
+    },
+    "fileStatus": {
+      "enum": [
+        "pending",
+        "downloading",
+        "copying",
+        "uploading",
+        "receiving",
+        "verifying",
+        "cached",
+        "completed",
+        "retrying",
+        "failed"
+      ]
+    },
+    "remoteCommitStatus": {
+      "enum": [
+        "not_started",
+        "pending",
+        "unknown",
+        "completed",
+        "not_committed"
+      ]
+    },
+    "nullableString": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableNodeId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nodeId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableModelId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/modelId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableTaskId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/taskId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableOperationId": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/operationId"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableTimestamp": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "nullableAbsolutePath": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/absolutePath"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes_total",
+        "bytes_completed",
+        "files_total",
+        "files_completed",
+        "speed_bytes_per_second",
+        "eta_seconds",
+        "percent",
+        "current_file"
+      ],
+      "properties": {
+        "bytes_total": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bytes_completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_total": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "files_completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed_bytes_per_second": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eta_seconds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "percent": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current_file": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "taskFailure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "action"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "action": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "contentDigest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "remoteOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "name",
+        "resolved_revision",
+        "source_peer_id",
+        "description"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "resolved_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4096
+        }
+      }
+    },
+    "modelPeerFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_display",
+        "source_peer_id",
+        "source_alias",
+        "source_ip",
+        "source_endpoint",
+        "remote_origin"
+      ],
+      "properties": {
+        "source_display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "source_alias": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_ip": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_endpoint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_origin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "modelSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "latest_task_id",
+        "name",
+        "source",
+        "source_display",
+        "source_peer_id",
+        "source_alias",
+        "source_ip",
+        "source_endpoint",
+        "remote_origin",
+        "requested_revision",
+        "resolved_revision",
+        "content_digest",
+        "label",
+        "state",
+        "ownership",
+        "storage_root",
+        "final_path",
+        "size_bytes",
+        "file_count",
+        "progress",
+        "created_at",
+        "updated_at",
+        "removed_at",
+        "superseded_at"
+      ],
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "latest_task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "source_display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "source_alias": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_ip": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_endpoint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_origin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resolved_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "content_digest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/contentDigest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/modelState"
+        },
+        "ownership": {
+          "$ref": "#/$defs/ownership"
+        },
+        "storage_root": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/absolutePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_path": {
+          "$ref": "#/$defs/nullableAbsolutePath"
+        },
+        "size_bytes": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "file_count": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "progress": {
+          "$ref": "#/$defs/progress"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "removed_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "superseded_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "remoteTaskFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote_peer_id",
+        "remote_task_id",
+        "remote_model_id",
+        "operation_id",
+        "remote_commit_status",
+        "remote_cancel_pending",
+        "progress_phase"
+      ],
+      "properties": {
+        "remote_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "remote_task_id": {
+          "$ref": "#/$defs/nullableTaskId"
+        },
+        "remote_model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/nullableOperationId"
+        },
+        "remote_commit_status": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteCommitStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_cancel_pending": {
+          "type": "boolean"
+        },
+        "progress_phase": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "taskSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "kind",
+        "model_id",
+        "model_name",
+        "status",
+        "state_version",
+        "progress",
+        "error",
+        "retryable",
+        "remote_peer_id",
+        "remote_task_id",
+        "remote_model_id",
+        "operation_id",
+        "remote_commit_status",
+        "remote_cancel_pending",
+        "progress_phase",
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "kind": {
+          "$ref": "#/$defs/taskKind"
+        },
+        "model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "model_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/taskStatus"
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "progress": {
+          "$ref": "#/$defs/progress"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/taskFailure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "remote_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "remote_task_id": {
+          "$ref": "#/$defs/nullableTaskId"
+        },
+        "remote_model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/nullableOperationId"
+        },
+        "remote_commit_status": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteCommitStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_cancel_pending": {
+          "type": "boolean"
+        },
+        "progress_phase": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "started_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "finished_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "fileProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_index",
+        "relative_path",
+        "status",
+        "bytes_total",
+        "bytes_completed",
+        "speed_bytes_per_second",
+        "eta_seconds",
+        "checksum_algorithm",
+        "checksum_value"
+      ],
+      "properties": {
+        "file_index": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/fileStatus"
+        },
+        "bytes_total": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bytes_completed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "speed_bytes_per_second": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eta_seconds": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checksum_algorithm": {
+          "enum": [
+            "sha256",
+            "md5",
+            "none"
+          ]
+        },
+        "checksum_value": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "taskDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "kind",
+        "model_id",
+        "parent_task_id",
+        "model_name",
+        "status",
+        "state_version",
+        "source",
+        "source_path",
+        "storage_root",
+        "target_path",
+        "requested_model_ref",
+        "requested_revision",
+        "resolved_revision",
+        "progress",
+        "files",
+        "files_page_complete",
+        "files_next_cursor",
+        "error",
+        "retryable",
+        "actions",
+        "remote_peer_id",
+        "remote_task_id",
+        "remote_model_id",
+        "operation_id",
+        "remote_commit_status",
+        "remote_cancel_pending",
+        "progress_phase",
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "kind": {
+          "$ref": "#/$defs/taskKind"
+        },
+        "model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "parent_task_id": {
+          "$ref": "#/$defs/nullableTaskId"
+        },
+        "model_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "$ref": "#/$defs/taskStatus"
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/source"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_path": {
+          "$ref": "#/$defs/nullableAbsolutePath"
+        },
+        "storage_root": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "target_path": {
+          "$ref": "#/$defs/nullableAbsolutePath"
+        },
+        "requested_model_ref": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "requested_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resolved_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "progress": {
+          "$ref": "#/$defs/progress"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/fileProgress"
+          }
+        },
+        "files_page_complete": {
+          "type": "boolean"
+        },
+        "files_next_cursor": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "error": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/taskFailure"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "actions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "remote_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "remote_task_id": {
+          "$ref": "#/$defs/nullableTaskId"
+        },
+        "remote_model_id": {
+          "$ref": "#/$defs/nullableModelId"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/nullableOperationId"
+        },
+        "remote_commit_status": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteCommitStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_cancel_pending": {
+          "type": "boolean"
+        },
+        "progress_phase": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "started_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "finished_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "modelDetail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "name",
+        "source",
+        "source_display",
+        "source_peer_id",
+        "source_alias",
+        "source_ip",
+        "source_endpoint",
+        "remote_origin",
+        "requested_revision",
+        "resolved_revision",
+        "label",
+        "state",
+        "ownership",
+        "storage_root",
+        "final_path",
+        "size_bytes",
+        "file_count",
+        "content_digest",
+        "latest_task",
+        "created_at",
+        "updated_at",
+        "removed_at",
+        "superseded_at"
+      ],
+      "properties": {
+        "model_id": {
+          "$ref": "#/$defs/modelId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "source_display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_peer_id": {
+          "$ref": "#/$defs/nullableNodeId"
+        },
+        "source_alias": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_ip": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_endpoint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remote_origin": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/remoteOrigin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requested_revision": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "resolved_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "oneOf": [
+            {
+              "type": "string",
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/modelState"
+        },
+        "ownership": {
+          "$ref": "#/$defs/ownership"
+        },
+        "storage_root": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/absolutePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "final_path": {
+          "$ref": "#/$defs/nullableAbsolutePath"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content_digest": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/contentDigest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest_task": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/taskSummary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "removed_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "superseded_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "action",
+        "details"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "action": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "serverStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "desired_running",
+        "runtime_state",
+        "host",
+        "port",
+        "foreground",
+        "key_generation",
+        "tls_mode",
+        "tls_spki_sha256",
+        "connect_endpoints",
+        "last_error",
+        "staging_bytes_used",
+        "staging_bytes_limit",
+        "reclaimable_operations"
+      ],
+      "properties": {
+        "node_id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "desired_running": {
+          "type": "boolean"
+        },
+        "runtime_state": {
+          "enum": [
+            "stopped",
+            "starting",
+            "running",
+            "stopping",
+            "failed"
+          ]
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "foreground": {
+          "type": "boolean"
+        },
+        "key_generation": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tls_mode": {
+          "enum": [
+            "self_signed",
+            "provided"
+          ]
+        },
+        "tls_spki_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "connect_endpoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "last_error": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "staging_bytes_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "staging_bytes_limit": {
+          "$ref": "cli-remote-config-v1.schema.json#/$defs/limits/properties/staging_bytes_home"
+        },
+        "reclaimable_operations": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "preferred",
+        "trust_mode",
+        "tls_spki_sha256",
+        "last_verified_ip",
+        "verified_at"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "preferred": {
+          "type": "boolean"
+        },
+        "trust_mode": {
+          "enum": [
+            "public_pki",
+            "private_ca",
+            "pinned_spki"
+          ]
+        },
+        "tls_spki_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "last_verified_ip": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "verified_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "remotePeer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "alias",
+        "display",
+        "session_state",
+        "session_expires_at",
+        "server_revocation",
+        "catalog_generation",
+        "endpoints"
+      ],
+      "properties": {
+        "node_id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "alias": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "display": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_state": {
+          "enum": [
+            "none",
+            "active",
+            "expired",
+            "revoked",
+            "pending_revocation"
+          ]
+        },
+        "session_expires_at": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "server_revocation": {
+          "enum": [
+            "not_needed",
+            "revoked",
+            "pending"
+          ]
+        },
+        "catalog_generation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endpoints": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/endpoint"
+          }
+        }
+      }
+    },
+    "transferReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "local_task_id",
+        "destination_peer_id",
+        "remote_task_id",
+        "remote_model_id",
+        "content_digest",
+        "committed_at"
+      ],
+      "properties": {
+        "operation_id": {
+          "$ref": "#/$defs/operationId"
+        },
+        "local_task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "destination_peer_id": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "remote_task_id": {
+          "$ref": "#/$defs/taskId"
+        },
+        "remote_model_id": {
+          "$ref": "#/$defs/modelId"
+        },
+        "content_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "committed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "modelshipOverviewEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "modelship_overview"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "models",
+            "tasks",
+            "active_items",
+            "active_total"
+          ],
+          "properties": {
+            "models": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ready",
+                "active",
+                "failed"
+              ],
+              "properties": {
+                "ready": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "active": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "tasks": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "active",
+                "failed"
+              ],
+              "properties": {
+                "active": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "failed": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "active_items": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "$ref": "#/$defs/modelSummary"
+              }
+            },
+            "active_total": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "modelAvailableEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "model_available"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "already_available",
+            "restored"
+          ],
+          "properties": {
+            "model": {
+              "$ref": "#/$defs/modelSummary"
+            },
+            "already_available": {
+              "type": "boolean"
+            },
+            "restored": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "taskSubmittedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_submitted"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task",
+            "background",
+            "watch",
+            "cancel"
+          ],
+          "properties": {
+            "task": {
+              "$ref": "#/$defs/taskSummary"
+            },
+            "background": {
+              "type": "boolean"
+            },
+            "watch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cancel": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "importPlanEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "import_plan"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_path",
+                  "name",
+                  "label",
+                  "ownership",
+                  "copy",
+                  "storage_root"
+                ],
+                "properties": {
+                  "source_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "label": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "ownership": {
+                    "enum": [
+                      "managed",
+                      "external"
+                    ]
+                  },
+                  "copy": {
+                    "type": "boolean"
+                  },
+                  "storage_root": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "importSubmittedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "import_submitted"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "background"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "task_id",
+                  "model_id",
+                  "name",
+                  "source_path",
+                  "ownership",
+                  "storage_root"
+                ],
+                "properties": {
+                  "task_id": {
+                    "type": "string",
+                    "pattern": "^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                  },
+                  "model_id": {
+                    "type": "null"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/"
+                  },
+                  "ownership": {
+                    "enum": [
+                      "managed",
+                      "external"
+                    ]
+                  },
+                  "storage_root": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/"
+                  }
+                }
+              }
+            },
+            "background": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "modelInfoEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "model_info"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "remote_peer_id",
+            "model"
+          ],
+          "properties": {
+            "scope": {
+              "enum": [
+                "local",
+                "remote"
+              ]
+            },
+            "remote_peer_id": {
+              "$ref": "#/$defs/nullableNodeId"
+            },
+            "model": {
+              "$ref": "#/$defs/modelDetail"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "scope": {
+                    "const": "local"
+                  }
+                },
+                "required": [
+                  "scope"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "remote_peer_id": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "remote_peer_id": {
+                    "$ref": "#/$defs/nodeId"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "taskInfoEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_info"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task"
+          ],
+          "properties": {
+            "task": {
+              "$ref": "#/$defs/taskDetail"
+            }
+          }
+        }
+      }
+    },
+    "modelsRemovedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "models_removed"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "model_id",
+                  "retained_path",
+                  "removed_at",
+                  "path_existed",
+                  "files_deleted",
+                  "changed"
+                ],
+                "properties": {
+                  "model_id": {
+                    "type": "string",
+                    "pattern": "^mdl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                  },
+                  "retained_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^/"
+                  },
+                  "removed_at": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+                  },
+                  "path_existed": {
+                    "type": "boolean"
+                  },
+                  "files_deleted": {
+                    "const": false
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "taskListEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_list"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "next_cursor"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/taskSummary"
+              }
+            },
+            "next_cursor": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        }
+      }
+    },
+    "taskActionEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_action"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "changed",
+            "task"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "cancel",
+                "retry"
+              ]
+            },
+            "changed": {
+              "type": "boolean"
+            },
+            "task": {
+              "$ref": "#/$defs/taskSummary"
+            }
+          }
+        }
+      }
+    },
+    "taskDeletePlanEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_delete_plan"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_id",
+            "current_state",
+            "state_version",
+            "generated_at",
+            "staging_path",
+            "staging_existed",
+            "staging_action",
+            "staging_bytes_estimate",
+            "model_registration",
+            "blocking_reasons",
+            "changed"
+          ],
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "current_state": {
+              "enum": [
+                "queued",
+                "resolving",
+                "downloading",
+                "copying",
+                "verifying",
+                "completed",
+                "failed",
+                "canceled"
+              ]
+            },
+            "state_version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "generated_at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "staging_path": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^/"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "staging_existed": {
+              "type": "boolean"
+            },
+            "staging_action": {
+              "enum": [
+                "deleted",
+                "already_absent",
+                "preserved_shared",
+                "not_applicable"
+              ]
+            },
+            "staging_bytes_estimate": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model_registration": {
+              "enum": [
+                "kept",
+                "removed",
+                "not_present"
+              ]
+            },
+            "blocking_reasons": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "state_not_terminal",
+                  "has_children",
+                  "active_descendant",
+                  "worker_running",
+                  "journal_pending",
+                  "active_intent",
+                  "shared_staging_in_use",
+                  "model_reference_conflict"
+                ]
+              }
+            },
+            "changed": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "taskDeletedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_deleted"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_id",
+            "previous_state",
+            "deleted_at",
+            "staging_path",
+            "staging_existed",
+            "staging_action",
+            "staging_bytes_deleted",
+            "model_registration",
+            "changed"
+          ],
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "previous_state": {
+              "enum": [
+                "failed",
+                "canceled"
+              ]
+            },
+            "deleted_at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+            },
+            "staging_path": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^/"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "staging_existed": {
+              "type": "boolean"
+            },
+            "staging_action": {
+              "enum": [
+                "deleted",
+                "already_absent",
+                "preserved_shared",
+                "not_applicable"
+              ]
+            },
+            "staging_bytes_deleted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model_registration": {
+              "enum": [
+                "kept",
+                "removed",
+                "not_present"
+              ]
+            },
+            "changed": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "taskEventData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task"
+      ],
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/taskDetail"
+        }
+      }
+    },
+    "taskSnapshotEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_snapshot"
+        },
+        "data": {
+          "$ref": "#/$defs/taskEventData"
+        }
+      }
+    },
+    "taskCompletedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_completed"
+        },
+        "data": {
+          "$ref": "#/$defs/taskEventData"
+        }
+      }
+    },
+    "taskFailedEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_failed"
+        },
+        "data": {
+          "$ref": "#/$defs/taskEventData"
+        }
+      }
+    },
+    "taskCanceledEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "task_canceled"
+        },
+        "data": {
+          "$ref": "#/$defs/taskEventData"
+        }
+      }
+    },
+    "serverStatusEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "server_status"
+        },
+        "data": {
+          "$ref": "#/$defs/serverStatus"
+        }
+      }
+    },
+    "serverActionEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "server_action"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "changed",
+            "server"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "start",
+                "stop",
+                "key_rotate"
+              ]
+            },
+            "changed": {
+              "type": "boolean"
+            },
+            "server": {
+              "$ref": "#/$defs/serverStatus"
+            }
+          }
+        }
+      }
+    },
+    "loginResultEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "login_result"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "peer",
+            "session_id",
+            "created",
+            "expires_at"
+          ],
+          "properties": {
+            "peer": {
+              "$ref": "#/$defs/remotePeer"
+            },
+            "session_id": {
+              "type": "string",
+              "pattern": "^ses_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "created": {
+              "type": "boolean"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/timestamp"
+            }
+          }
+        }
+      }
+    },
+    "logoutResultEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "logout_result"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "node_id",
+                  "local_credentials_removed",
+                  "server_revocation",
+                  "result"
+                ],
+                "properties": {
+                  "node_id": {
+                    "$ref": "#/$defs/nodeId"
+                  },
+                  "local_credentials_removed": {
+                    "type": "boolean"
+                  },
+                  "server_revocation": {
+                    "enum": [
+                      "revoked",
+                      "pending",
+                      "not_needed"
+                    ]
+                  },
+                  "result": {
+                    "enum": [
+                      "revoked",
+                      "pending",
+                      "already_logged_out"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "remoteListEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "remote_list"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "items",
+            "next_cursor"
+          ],
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/remotePeer"
+              }
+            },
+            "next_cursor": {
+              "$ref": "#/$defs/nullableString"
+            }
+          }
+        }
+      }
+    },
+    "remoteInfoEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "remote_info"
+        },
+        "data": {
+          "$ref": "#/$defs/remotePeer"
+        }
+      }
+    },
+    "remoteActionEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "remote_action"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action",
+            "changed",
+            "peer"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "alias_set",
+                "alias_cleared",
+                "url_set"
+              ]
+            },
+            "changed": {
+              "type": "boolean"
+            },
+            "peer": {
+              "$ref": "#/$defs/remotePeer"
+            }
+          }
+        }
+      }
+    },
+    "transferReceiptEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "data"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "transfer_receipt"
+        },
+        "data": {
+          "$ref": "#/$defs/transferReceipt"
+        }
+      }
+    },
+    "errorEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "type",
+        "error"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "#/$defs/schemaVersion"
+        },
+        "type": {
+          "const": "error"
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        }
+      }
+    }
+  }
+}

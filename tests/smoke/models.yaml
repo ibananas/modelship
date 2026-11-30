@@ -1,0 +1,9 @@
+models:
+  huggingface:
+    repository: hf-internal-testing/tiny-random-BertModel
+    requested_revision: main
+    known_commit: fc08ad9cc33be9aef4f55cc80e16ef5ae3d5981c
+  modelscope:
+    repository: iic/nlp_structbert_sentence-similarity_chinese-tiny
+    requested_revision: master
+    known_commit: 5be8e1a5fa62b9531258aa118f07fb5abd63ad25

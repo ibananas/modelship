@@ -1,0 +1,54 @@
+{
+  "schema_version": "3",
+  "examples": [
+    {
+      "name": "effective-config-with-pull-concurrency",
+      "command": "modelship config --json",
+      "stream": false,
+      "document": {
+        "schema_version": "3",
+        "type": "config",
+        "data": {
+          "storage": "/home/alice/.modelship/models",
+          "sources": [
+            "modelscope",
+            "huggingface"
+          ],
+          "pull_concurrency": 5
+        }
+      }
+    },
+    {
+      "name": "peer-first-config",
+      "command": "modelship config --json",
+      "stream": false,
+      "document": {
+        "schema_version": "3",
+        "type": "config",
+        "data": {
+          "storage": "/home/alice/.modelship/models",
+          "sources": [
+            "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "modelscope",
+            "huggingface"
+          ],
+          "pull_concurrency": 5
+        }
+      }
+    },
+    {
+      "name": "empty-default-sources",
+      "command": "modelship config --json",
+      "stream": false,
+      "document": {
+        "schema_version": "3",
+        "type": "config",
+        "data": {
+          "storage": "/home/alice/.modelship/models",
+          "sources": [],
+          "pull_concurrency": 5
+        }
+      }
+    }
+  ]
+}

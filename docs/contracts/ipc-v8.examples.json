@@ -1,0 +1,97 @@
+{
+  "schema_version": "8",
+  "examples": [
+    {
+      "name": "server-first-start",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "method": "server.start",
+        "params": {
+          "host": null,
+          "port": null,
+          "foreground": false,
+          "bootstrap_key": null,
+          "tls_cert": null,
+          "tls_key": null
+        }
+      }
+    },
+    {
+      "name": "login-with-pinned-spki",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "method": "auth.login",
+        "params": {
+          "remote": "models.example.com:42137",
+          "alias": "gpu-b",
+          "bootstrap_key": "msk_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "ca_file": null
+        }
+      }
+    },
+    {
+      "name": "remote-pull-persisted-before-export",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+        "method": "remote.pull.submit",
+        "params": {
+          "remote": "gpu-b",
+          "remote_model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "content_digest": null,
+          "storage_root": "/models",
+          "replace": false,
+          "background": true
+        }
+      }
+    },
+    {
+      "name": "push-persisted-before-preparation",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+        "method": "push.submit",
+        "params": {
+          "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "remote": "gpu-b",
+          "background": true
+        }
+      }
+    },
+    {
+      "name": "config-read",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "method": "config.apply",
+        "params": {
+          "storage": null,
+          "sources": null,
+          "pull_concurrency": null,
+          "reset": null
+        }
+      }
+    },
+    {
+      "name": "peer-source-priority",
+      "request": {
+        "protocol_version": 8,
+        "request_id": "req_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+        "method": "config.apply",
+        "params": {
+          "storage": null,
+          "sources": [
+            "gpu-19",
+            "modelscope",
+            "huggingface"
+          ],
+          "pull_concurrency": null,
+          "reset": null
+        }
+      }
+    }
+  ]
+}

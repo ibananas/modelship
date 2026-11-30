@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelship.dev/schemas/cli-config-v3.schema.json",
+  "title": "ModelShip config output contract v3",
+  "description": "Ordered Hub and stable peer node IDs; an empty list disables default pulls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "type",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3"
+    },
+    "type": {
+      "const": "config"
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage",
+        "sources",
+        "pull_concurrency"
+      ],
+      "properties": {
+        "storage": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^/"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(modelscope|huggingface|node_[0-9a-f]{64})$"
+          }
+        },
+        "pull_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      }
+    }
+  }
+}

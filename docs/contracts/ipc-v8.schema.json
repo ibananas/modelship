@@ -1,0 +1,876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelship.dev/schemas/ipc-v8.schema.json",
+  "title": "ModelShip current IPC v8 remote and configuration requests",
+  "description": "Current remote and config.apply parameters with protocol version 8. Base local method parameters remain defined by the closed Rust IPC DTOs. Mismatched versions are rejected without downgrade or dual stack.",
+  "x-modelship-max-frame-bytes": 1048576,
+  "x-modelship-max-page-items": 256,
+  "oneOf": [
+    {
+      "$ref": "#/$defs/serverStart"
+    },
+    {
+      "$ref": "#/$defs/serverEmpty"
+    },
+    {
+      "$ref": "#/$defs/serverKeyRotate"
+    },
+    {
+      "$ref": "#/$defs/authLogin"
+    },
+    {
+      "$ref": "#/$defs/authLogout"
+    },
+    {
+      "$ref": "#/$defs/peersList"
+    },
+    {
+      "$ref": "#/$defs/peerShow"
+    },
+    {
+      "$ref": "#/$defs/peerAlias"
+    },
+    {
+      "$ref": "#/$defs/peerSetUrl"
+    },
+    {
+      "$ref": "#/$defs/remoteModelsList"
+    },
+    {
+      "$ref": "#/$defs/remoteModelsResolve"
+    },
+    {
+      "$ref": "#/$defs/remotePullSubmit"
+    },
+    {
+      "$ref": "#/$defs/pushSubmit"
+    },
+    {
+      "$ref": "#/$defs/configApply"
+    }
+  ],
+  "$defs": {
+    "requestId": {
+      "type": "string",
+      "pattern": "^req_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^node_[0-9a-f]{64}$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^mdl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+    },
+    "absolutePath": {
+      "type": "string",
+      "pattern": "^/",
+      "minLength": 1
+    },
+    "remoteSelector": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "nullableString": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "request_id",
+        "method",
+        "params"
+      ],
+      "properties": {
+        "protocol_version": {
+          "const": 8
+        },
+        "request_id": {
+          "$ref": "#/$defs/requestId"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    },
+    "serverStartParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "port",
+        "foreground",
+        "bootstrap_key",
+        "tls_cert",
+        "tls_key"
+      ],
+      "properties": {
+        "host": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "port": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "foreground": {
+          "type": "boolean"
+        },
+        "bootstrap_key": {
+          "$ref": "#/$defs/nullableString",
+          "x-modelship-secret": true
+        },
+        "tls_cert": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/absolutePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tls_key": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/absolutePath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "serverStart": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "server.start"
+            },
+            "params": {
+              "$ref": "#/$defs/serverStartParams"
+            }
+          }
+        }
+      ]
+    },
+    "serverEmpty": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "enum": [
+                "server.stop",
+                "server.status",
+                "server.key.show"
+              ]
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false
+            }
+          }
+        }
+      ]
+    },
+    "serverKeyRotate": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "server.key.rotate"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "bootstrap_key"
+              ],
+              "properties": {
+                "bootstrap_key": {
+                  "$ref": "#/$defs/nullableString",
+                  "x-modelship-secret": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authLogin": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "auth.login"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote",
+                "alias",
+                "bootstrap_key",
+                "fingerprint",
+                "ca_file"
+              ],
+              "properties": {
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                },
+                "alias": {
+                  "$ref": "#/$defs/nullableString"
+                },
+                "bootstrap_key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "x-modelship-secret": true
+                },
+                "fingerprint": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ca_file": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/absolutePath"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authLogout": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "auth.logout"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote",
+                "all"
+              ],
+              "properties": {
+                "remote": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/remoteSelector"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "all": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cursor",
+        "limit"
+      ],
+      "properties": {
+        "cursor": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        }
+      }
+    },
+    "peersList": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "peers.list"
+            },
+            "params": {
+              "$ref": "#/$defs/page"
+            }
+          }
+        }
+      ]
+    },
+    "peerShow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "peer.show"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote"
+              ],
+              "properties": {
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "peerAlias": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "peer.alias"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote",
+                "alias"
+              ],
+              "properties": {
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                },
+                "alias": {
+                  "$ref": "#/$defs/nullableString"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "peerSetUrl": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "peer.set_url"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote",
+                "url",
+                "fingerprint",
+                "ca_file"
+              ],
+              "properties": {
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "fingerprint": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ca_file": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/absolutePath"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "remoteQuery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "remote",
+        "query",
+        "model_id",
+        "content_digest",
+        "cursor",
+        "limit",
+        "expected_set_digest"
+      ],
+      "properties": {
+        "remote": {
+          "$ref": "#/$defs/remoteSelector"
+        },
+        "query": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "model_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/modelId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_digest": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cursor": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "expected_set_digest": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "remoteModelsList": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "remote.models.list"
+            },
+            "params": {
+              "$ref": "#/$defs/remoteQuery"
+            }
+          }
+        }
+      ]
+    },
+    "remoteModelsResolve": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "remote.models.resolve"
+            },
+            "params": {
+              "$ref": "#/$defs/remoteQuery"
+            }
+          }
+        }
+      ]
+    },
+    "remotePullSubmit": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "remote.pull.submit"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "remote",
+                "remote_model_id",
+                "content_digest",
+                "storage_root",
+                "replace",
+                "background"
+              ],
+              "properties": {
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                },
+                "remote_model_id": {
+                  "$ref": "#/$defs/modelId"
+                },
+                "content_digest": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "storage_root": {
+                  "$ref": "#/$defs/absolutePath"
+                },
+                "replace": {
+                  "type": "boolean"
+                },
+                "background": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pushSubmit": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "push.submit"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "model_id",
+                "remote",
+                "background"
+              ],
+              "properties": {
+                "model_id": {
+                  "$ref": "#/$defs/modelId"
+                },
+                "remote": {
+                  "$ref": "#/$defs/remoteSelector"
+                },
+                "background": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "configApply": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "protocol_version": {},
+            "request_id": {},
+            "method": {
+              "const": "config.apply"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "storage",
+                "sources",
+                "pull_concurrency",
+                "reset"
+              ],
+              "properties": {
+                "storage": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "sources": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096,
+                        "pattern": "^\\S+$"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pull_concurrency": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reset": {
+                  "oneOf": [
+                    {
+                      "enum": [
+                        "storage",
+                        "sources",
+                        "pull_concurrency",
+                        "all"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-modelship-capabilities": {
+    "protocol_version": 8,
+    "compatibility": {
+      "mismatched_protocol_error": "PROTOCOL_VERSION_MISMATCH",
+      "downgrade": false,
+      "dual_stack": false
+    },
+    "capabilities": [
+      {
+        "name": "server_info",
+        "methods": [
+          "server.start",
+          "server.stop",
+          "server.status",
+          "server.key.show",
+          "server.key.rotate"
+        ]
+      },
+      {
+        "name": "auth",
+        "methods": [
+          "auth.login",
+          "auth.logout"
+        ]
+      },
+      {
+        "name": "peer_catalog",
+        "methods": [
+          "peers.list",
+          "peer.show",
+          "peer.alias",
+          "peer.set_url",
+          "remote.models.list",
+          "remote.models.resolve"
+        ]
+      },
+      {
+        "name": "remote_pull",
+        "methods": [
+          "remote.pull.submit"
+        ]
+      },
+      {
+        "name": "remote_push",
+        "methods": [
+          "push.submit"
+        ]
+      },
+      {
+        "name": "configuration",
+        "methods": [
+          "config.apply"
+        ]
+      }
+    ],
+    "disabled_method_error": "REMOTE_CAPABILITY_UNAVAILABLE",
+    "secret_fields": [
+      "server.start.params.bootstrap_key",
+      "server.key.rotate.params.bootstrap_key",
+      "auth.login.params.bootstrap_key"
+    ],
+    "secret_persistence": false,
+    "max_frame_bytes": 1048576,
+    "max_page_items": 256,
+    "local_methods": [
+      "pull.submit",
+      "import.submit",
+      "models.list",
+      "targets.resolve",
+      "model.show",
+      "model.remove.plan",
+      "model.remove",
+      "tasks.list",
+      "ids.list",
+      "task.show",
+      "task.watch",
+      "task.cancel",
+      "task.retry",
+      "task.delete",
+      "daemon.health"
+    ]
+  }
+}

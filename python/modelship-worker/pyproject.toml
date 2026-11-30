@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools==83.0.0", "wheel==0.47.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modelship-worker"
+version = "0.4.7"
+description = "Python SDK worker for ModelShip"
+requires-python = ">=3.10,<3.12"
+license = "Apache-2.0"
+dependencies = [
+    "huggingface-hub>=0.36.2,<0.37",
+    "modelscope>=1.39,<1.40",
+    "modelscope-hub>=0.2,<0.3",
+    "pydantic>=2.12,<3",
+    "requests>=2.34,<2.35",
+]
+
+[project.urls]
+Repository = "https://github.com/ibananas/modelship"
+Issues = "https://github.com/ibananas/modelship/issues"
+
+[project.optional-dependencies]
+dev = [
+    "coverage>=7,<8",
+    "jsonschema>=4.26,<5",
+    "pytest>=8,<10",
+    "ruff>=0.12,<1",
+]
+
+[project.scripts]
+modelship-worker = "modelship_worker.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

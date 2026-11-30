@@ -1,0 +1,1274 @@
+{
+  "schema_version": "2",
+  "examples": [
+    {
+      "name": "root-overview",
+      "command": "modelship --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "modelship_overview",
+        "data": {
+          "models": {
+            "ready": 0,
+            "active": 0,
+            "failed": 0
+          },
+          "tasks": {
+            "active": 0,
+            "failed": 0
+          },
+          "active_items": [],
+          "active_total": 0
+        }
+      }
+    },
+    {
+      "name": "idempotent-pull",
+      "command": "modelship pull modelscope:Qwen/Qwen3@main --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "model_available",
+        "data": {
+          "model": {
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+            "name": "Qwen/Qwen3",
+            "source": "modelscope",
+            "requested_revision": "main",
+            "resolved_revision": "a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "label": null,
+            "state": "ready",
+            "ownership": "managed",
+            "storage_root": "/models",
+            "final_path": "/models/modelscope/Qwen/Qwen3/a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "size_bytes": 1024,
+            "file_count": 1,
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 1024,
+              "files_total": 1,
+              "files_completed": 1,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 100.0,
+              "current_file": null
+            },
+            "created_at": "2026-08-20T01:00:00.000Z",
+            "updated_at": "2026-08-20T01:01:00.000Z",
+            "removed_at": null,
+            "superseded_at": null,
+            "source_display": "modelscope",
+            "source_peer_id": null,
+            "source_alias": null,
+            "source_ip": null,
+            "source_endpoint": null,
+            "remote_origin": null,
+            "content_digest": null
+          },
+          "already_available": true,
+          "restored": false
+        }
+      }
+    },
+    {
+      "name": "pull-submitted",
+      "command": "modelship pull Qwen/Qwen3 --background --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_submitted",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "model_name": "Qwen/Qwen3",
+            "status": "queued",
+            "state_version": 0,
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 0,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 0.0,
+              "current_file": null
+            },
+            "error": null,
+            "retryable": false,
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:00.000Z",
+            "started_at": null,
+            "finished_at": null,
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false
+          },
+          "background": true,
+          "watch": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --watch",
+          "cancel": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --cancel"
+        }
+      }
+    },
+    {
+      "name": "recursive-import-plan",
+      "command": "modelship import /data/models --recursive --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "import_plan",
+        "data": {
+          "items": [
+            {
+              "source_path": "/data/models/qwen-local",
+              "name": "qwen-local",
+              "label": null,
+              "ownership": "external",
+              "copy": false,
+              "storage_root": "/data/models"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "recursive-import-submitted",
+      "command": "modelship import /data/models --recursive --background --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "import_submitted",
+        "data": {
+          "items": [
+            {
+              "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+              "model_id": null,
+              "name": "qwen-local",
+              "source_path": "/data/models/qwen-local",
+              "ownership": "external",
+              "storage_root": "/data/models"
+            }
+          ],
+          "background": true
+        }
+      }
+    },
+    {
+      "name": "model-info",
+      "command": "modelship show mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "model_info",
+        "data": {
+          "model": {
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "name": "Qwen/Qwen3",
+            "source": "modelscope",
+            "requested_revision": "main",
+            "resolved_revision": "a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "label": null,
+            "state": "ready",
+            "ownership": "managed",
+            "storage_root": "/models",
+            "final_path": "/models/modelscope/Qwen/Qwen3/a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "size_bytes": 1024,
+            "file_count": 1,
+            "content_digest": null,
+            "latest_task": {
+              "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "kind": "pull",
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "model_name": "Qwen/Qwen3",
+              "status": "completed",
+              "state_version": 4,
+              "progress": {
+                "bytes_total": 1024,
+                "bytes_completed": 1024,
+                "files_total": 1,
+                "files_completed": 1,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "error": null,
+              "retryable": false,
+              "created_at": "2026-08-20T01:00:00.000Z",
+              "updated_at": "2026-08-20T01:01:00.000Z",
+              "started_at": "2026-08-20T01:00:01.000Z",
+              "finished_at": "2026-08-20T01:01:00.000Z",
+              "remote_peer_id": null,
+              "remote_task_id": null,
+              "remote_model_id": null,
+              "operation_id": null,
+              "remote_commit_status": null,
+              "progress_phase": null,
+              "remote_cancel_pending": false
+            },
+            "created_at": "2026-08-20T01:00:00.000Z",
+            "updated_at": "2026-08-20T01:01:00.000Z",
+            "removed_at": null,
+            "superseded_at": null,
+            "source_display": "modelscope",
+            "source_peer_id": null,
+            "source_alias": null,
+            "source_ip": null,
+            "source_endpoint": null,
+            "remote_origin": null
+          },
+          "scope": "local",
+          "remote_peer_id": null
+        }
+      }
+    },
+    {
+      "name": "task-info",
+      "command": "modelship show tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_info",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "parent_task_id": null,
+            "model_name": "Qwen/Qwen3",
+            "status": "downloading",
+            "state_version": 2,
+            "source": "modelscope",
+            "source_path": null,
+            "storage_root": "/models",
+            "target_path": "/models/modelscope/Qwen/Qwen3/b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "requested_model_ref": "Qwen/Qwen3",
+            "requested_revision": null,
+            "resolved_revision": "b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 512,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": 128,
+              "eta_seconds": 4,
+              "percent": 50.0,
+              "current_file": "model.safetensors"
+            },
+            "files": [
+              {
+                "relative_path": "model.safetensors",
+                "status": "downloading",
+                "bytes_total": 1024,
+                "bytes_completed": 512,
+                "speed_bytes_per_second": 128,
+                "eta_seconds": 4,
+                "checksum_algorithm": "sha256",
+                "checksum_value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "file_index": 0
+              }
+            ],
+            "error": null,
+            "retryable": false,
+            "actions": [
+              "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --watch",
+              "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --cancel"
+            ],
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:05.000Z",
+            "started_at": "2026-08-20T02:00:01.000Z",
+            "finished_at": null,
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false,
+            "files_page_complete": true,
+            "files_next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "name": "models-removed",
+      "command": "modelship remove modelscope:Qwen/Qwen3 --all-revisions --yes --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "models_removed",
+        "data": {
+          "items": [
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "retained_path": "/models/modelscope/Qwen/Qwen3/a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+              "removed_at": "2026-08-20T03:00:00.000Z",
+              "path_existed": true,
+              "files_deleted": false,
+              "changed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "task-list",
+      "command": "modelship task --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_list",
+        "data": {
+          "items": [],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "task-cancel-action",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --cancel --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_action",
+        "data": {
+          "action": "cancel",
+          "changed": true,
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "model_name": "Qwen/Qwen3",
+            "status": "canceled",
+            "state_version": 3,
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 512,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 50.0,
+              "current_file": "model.safetensors"
+            },
+            "error": null,
+            "retryable": true,
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:06.000Z",
+            "started_at": "2026-08-20T02:00:01.000Z",
+            "finished_at": "2026-08-20T02:00:06.000Z",
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false
+          }
+        }
+      }
+    },
+    {
+      "name": "task-snapshot-event",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_snapshot",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "parent_task_id": null,
+            "model_name": "Qwen/Qwen3",
+            "status": "verifying",
+            "state_version": 3,
+            "source": "modelscope",
+            "source_path": null,
+            "storage_root": "/models",
+            "target_path": "/models/modelscope/Qwen/Qwen3/b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "requested_model_ref": "Qwen/Qwen3",
+            "requested_revision": null,
+            "resolved_revision": "b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 256,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": 256,
+              "eta_seconds": 3,
+              "percent": 25.0,
+              "current_file": "model.safetensors"
+            },
+            "files": [],
+            "error": null,
+            "retryable": false,
+            "actions": [
+              "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --cancel"
+            ],
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:08.000Z",
+            "started_at": "2026-08-20T02:00:01.000Z",
+            "finished_at": null,
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false,
+            "files_page_complete": true,
+            "files_next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "name": "task-delete-plan",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --delete --dry-run --yes --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_delete_plan",
+        "data": {
+          "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+          "current_state": "failed",
+          "state_version": 2,
+          "generated_at": "2026-09-02T08:00:00.000Z",
+          "staging_path": "/models/.modelship-staging-v1/stg_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+          "staging_existed": true,
+          "staging_action": "deleted",
+          "staging_bytes_estimate": 6760000000,
+          "model_registration": "kept",
+          "blocking_reasons": [],
+          "changed": false
+        }
+      }
+    },
+    {
+      "name": "task-deleted",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --delete --yes --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_deleted",
+        "data": {
+          "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+          "previous_state": "failed",
+          "deleted_at": "2026-09-02T08:00:01.000Z",
+          "staging_path": "/models/.modelship-staging-v1/stg_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+          "staging_existed": true,
+          "staging_action": "deleted",
+          "staging_bytes_deleted": 6760000000,
+          "model_registration": "kept",
+          "changed": true
+        }
+      }
+    },
+    {
+      "name": "task-completed-event",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_completed",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "parent_task_id": null,
+            "model_name": "Qwen/Qwen3",
+            "status": "completed",
+            "state_version": 4,
+            "source": "modelscope",
+            "source_path": null,
+            "storage_root": "/models",
+            "target_path": "/models/modelscope/Qwen/Qwen3/b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "requested_model_ref": "Qwen/Qwen3",
+            "requested_revision": null,
+            "resolved_revision": "b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 1024,
+              "files_total": 1,
+              "files_completed": 1,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 100.0,
+              "current_file": null
+            },
+            "files": [],
+            "error": null,
+            "retryable": false,
+            "actions": [],
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:12.000Z",
+            "started_at": "2026-08-20T02:00:01.000Z",
+            "finished_at": "2026-08-20T02:00:12.000Z",
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false,
+            "files_page_complete": true,
+            "files_next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "name": "task-failed-event",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_failed",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+            "kind": "import",
+            "model_id": null,
+            "parent_task_id": null,
+            "model_name": "qwen-local",
+            "status": "failed",
+            "state_version": 2,
+            "source": "local",
+            "source_path": "/data/models/qwen-local",
+            "storage_root": "/data/models",
+            "target_path": "/data/models/qwen-local",
+            "requested_model_ref": null,
+            "requested_revision": null,
+            "resolved_revision": null,
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 512,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 50.0,
+              "current_file": "model.safetensors"
+            },
+            "files": [],
+            "error": {
+              "code": "SOURCE_CHANGED",
+              "message": "model.safetensors changed while it was hashed",
+              "retryable": true,
+              "action": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --retry"
+            },
+            "retryable": true,
+            "actions": [
+              "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --retry"
+            ],
+            "created_at": "2026-08-20T04:00:00.000Z",
+            "updated_at": "2026-08-20T04:00:03.000Z",
+            "started_at": "2026-08-20T04:00:01.000Z",
+            "finished_at": "2026-08-20T04:00:03.000Z",
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false,
+            "files_page_complete": true,
+            "files_next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "name": "task-canceled-event",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_canceled",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "pull",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "parent_task_id": null,
+            "model_name": "Qwen/Qwen3",
+            "status": "canceled",
+            "state_version": 3,
+            "source": "modelscope",
+            "source_path": null,
+            "storage_root": "/models",
+            "target_path": "/models/modelscope/Qwen/Qwen3/b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "requested_model_ref": "Qwen/Qwen3",
+            "requested_revision": null,
+            "resolved_revision": "b17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 512,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 50.0,
+              "current_file": "model.safetensors"
+            },
+            "files": [],
+            "error": null,
+            "retryable": true,
+            "actions": [
+              "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --retry"
+            ],
+            "created_at": "2026-08-20T02:00:00.000Z",
+            "updated_at": "2026-08-20T02:00:06.000Z",
+            "started_at": "2026-08-20T02:00:01.000Z",
+            "finished_at": "2026-08-20T02:00:06.000Z",
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false,
+            "files_page_complete": true,
+            "files_next_cursor": null
+          }
+        }
+      }
+    },
+    {
+      "name": "task-retry-submitted",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAZ --retry --background --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_submitted",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAS",
+            "kind": "import",
+            "model_id": null,
+            "model_name": "qwen-local",
+            "status": "queued",
+            "state_version": 0,
+            "progress": {
+              "bytes_total": 1024,
+              "bytes_completed": 512,
+              "files_total": 1,
+              "files_completed": 0,
+              "speed_bytes_per_second": null,
+              "eta_seconds": null,
+              "percent": 50.0,
+              "current_file": null
+            },
+            "error": null,
+            "retryable": false,
+            "created_at": "2026-08-20T04:01:00.000Z",
+            "updated_at": "2026-08-20T04:01:00.000Z",
+            "started_at": null,
+            "finished_at": null,
+            "remote_peer_id": null,
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": null,
+            "remote_commit_status": null,
+            "progress_phase": null,
+            "remote_cancel_pending": false
+          },
+          "background": true,
+          "watch": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAS --watch",
+          "cancel": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAS --cancel"
+        }
+      }
+    },
+    {
+      "name": "target-ambiguous-error",
+      "command": "modelship remove modelscope:Qwen/Qwen3@main --yes --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "error",
+        "error": {
+          "code": "TARGET_AMBIGUOUS",
+          "message": "two storage copies match modelscope:Qwen/Qwen3@main",
+          "retryable": false,
+          "action": "modelship list modelscope:Qwen/Qwen3@main",
+          "details": {
+            "selector": "modelscope:Qwen/Qwen3@main",
+            "action": "remove",
+            "candidate_count": 2,
+            "candidates": [
+              {
+                "resource_type": "model",
+                "exact_target": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+                "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+                "task_id": null,
+                "name": "Qwen/Qwen3",
+                "kind": null,
+                "source": "modelscope",
+                "resolved_revision": "a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+                "state": "ready",
+                "progress": null,
+                "error_code": null,
+                "storage_root": "/models",
+                "path": "/models/modelscope/Qwen/Qwen3/a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+                "size_bytes": 1024,
+                "created_at": "2026-08-20T01:00:00.000Z",
+                "updated_at": "2026-08-20T01:01:00.000Z",
+                "finished_at": null
+              },
+              {
+                "resource_type": "model",
+                "exact_target": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+                "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+                "task_id": null,
+                "name": "Qwen/Qwen3",
+                "kind": null,
+                "source": "modelscope",
+                "resolved_revision": "a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+                "state": "ready",
+                "progress": null,
+                "error_code": null,
+                "storage_root": "/models-copy",
+                "path": "/models-copy/modelscope/Qwen/Qwen3/a17c9d1e4b694d52a9f8d36db597c0c8ef5a416d",
+                "size_bytes": 1024,
+                "created_at": "2026-08-20T01:02:00.000Z",
+                "updated_at": "2026-08-20T01:03:00.000Z",
+                "finished_at": null
+              }
+            ],
+            "alternative_actions": [
+              "modelship remove mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV --yes --json",
+              "modelship remove mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW --yes --json"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "push-task-submitted",
+      "command": "modelship push --model-id mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV gpu-b --background --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "task_submitted",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "kind": "push",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "model_name": "Qwen/Qwen3",
+            "status": "uploading",
+            "state_version": 3,
+            "progress": {
+              "bytes_total": 5,
+              "bytes_completed": 2,
+              "files_total": 2,
+              "files_completed": 1,
+              "speed_bytes_per_second": 1024,
+              "eta_seconds": 1,
+              "percent": 40.0,
+              "current_file": "weights/model.bin"
+            },
+            "error": null,
+            "retryable": false,
+            "remote_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "remote_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+            "remote_model_id": null,
+            "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "remote_commit_status": "not_started",
+            "remote_cancel_pending": false,
+            "progress_phase": "uploading",
+            "created_at": "2026-10-29T08:00:00.000Z",
+            "updated_at": "2026-10-29T08:01:00.000Z",
+            "started_at": "2026-10-29T08:00:01.000Z",
+            "finished_at": null
+          },
+          "background": true,
+          "watch": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV --watch",
+          "cancel": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV --cancel"
+        }
+      }
+    },
+    {
+      "name": "receive-task-info",
+      "command": "modelship show --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "task_info",
+        "data": {
+          "task": {
+            "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "kind": "receive",
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "parent_task_id": null,
+            "model_name": "Qwen/Qwen3",
+            "status": "receiving",
+            "state_version": 2,
+            "source": "modelship",
+            "source_path": null,
+            "storage_root": "/models",
+            "target_path": "/models/local/f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+            "requested_model_ref": "Qwen/Qwen3",
+            "requested_revision": null,
+            "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+            "progress": {
+              "bytes_total": 5,
+              "bytes_completed": 2,
+              "files_total": 2,
+              "files_completed": 1,
+              "speed_bytes_per_second": 1024,
+              "eta_seconds": 1,
+              "percent": 40.0,
+              "current_file": "weights/model.bin"
+            },
+            "files": [
+              {
+                "file_index": 0,
+                "relative_path": "config.json",
+                "status": "completed",
+                "bytes_total": 2,
+                "bytes_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "checksum_algorithm": "sha256",
+                "checksum_value": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+              }
+            ],
+            "files_page_complete": false,
+            "files_next_cursor": "file-page-1",
+            "error": null,
+            "retryable": false,
+            "actions": [
+              "cancel"
+            ],
+            "remote_peer_id": "node_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "remote_task_id": null,
+            "remote_model_id": null,
+            "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "remote_commit_status": "not_started",
+            "remote_cancel_pending": false,
+            "progress_phase": "receiving",
+            "created_at": "2026-10-29T08:00:00.000Z",
+            "updated_at": "2026-10-29T08:01:00.000Z",
+            "started_at": "2026-10-29T08:00:01.000Z",
+            "finished_at": null
+          }
+        }
+      }
+    },
+    {
+      "name": "remote-model-info",
+      "command": "modelship show mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "model_info",
+        "data": {
+          "scope": "local",
+          "remote_peer_id": null,
+          "model": {
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+            "name": "Qwen/Qwen3",
+            "source": "modelship",
+            "source_display": "gpu-b",
+            "source_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_alias": "gpu-b",
+            "source_ip": "10.0.0.8",
+            "source_endpoint": "https://models.example.com:42137",
+            "remote_origin": {
+              "source": "huggingface",
+              "name": "Qwen/Qwen3",
+              "resolved_revision": "main",
+              "source_peer_id": null,
+              "description": "direct upstream reported by gpu-b"
+            },
+            "requested_revision": null,
+            "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+            "label": null,
+            "state": "ready",
+            "ownership": "managed",
+            "storage_root": "/models",
+            "final_path": "/models/local/f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+            "size_bytes": 5,
+            "file_count": 2,
+            "content_digest": {
+              "algorithm": "sha256",
+              "value": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a"
+            },
+            "latest_task": {
+              "task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+              "kind": "pull",
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+              "model_name": "Qwen/Qwen3",
+              "status": "completed",
+              "state_version": 5,
+              "progress": {
+                "bytes_total": 5,
+                "bytes_completed": 5,
+                "files_total": 2,
+                "files_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "error": null,
+              "retryable": false,
+              "remote_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "remote_task_id": null,
+              "remote_model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+              "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAY",
+              "remote_commit_status": "completed",
+              "remote_cancel_pending": false,
+              "progress_phase": "completed",
+              "created_at": "2026-10-29T08:00:00.000Z",
+              "updated_at": "2026-10-29T08:02:00.000Z",
+              "started_at": "2026-10-29T08:00:01.000Z",
+              "finished_at": "2026-10-29T08:02:00.000Z"
+            },
+            "created_at": "2026-10-29T08:00:00.000Z",
+            "updated_at": "2026-10-29T08:02:00.000Z",
+            "removed_at": null,
+            "superseded_at": null
+          }
+        }
+      }
+    },
+    {
+      "name": "remote-catalog-model-info-without-server-paths",
+      "command": "modelship show --remote gpu-b --model-id mdl_01ARZ3NDEKTSV4RRFFQ69G5FAZ --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "model_info",
+        "data": {
+          "scope": "remote",
+          "remote_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "model": {
+            "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAZ",
+            "name": "Qwen/Qwen3",
+            "source": "modelship",
+            "source_display": "gpu-b",
+            "source_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "source_alias": "gpu-b",
+            "source_ip": "10.0.0.8",
+            "source_endpoint": "https://models.example.com:42137",
+            "remote_origin": {
+              "source": "huggingface",
+              "name": "Qwen/Qwen3",
+              "resolved_revision": "main",
+              "source_peer_id": null,
+              "description": "direct upstream reported by gpu-b"
+            },
+            "requested_revision": null,
+            "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+            "label": null,
+            "state": "ready",
+            "ownership": "managed",
+            "storage_root": null,
+            "final_path": null,
+            "size_bytes": 5,
+            "file_count": 2,
+            "content_digest": {
+              "algorithm": "sha256",
+              "value": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a"
+            },
+            "latest_task": null,
+            "created_at": "2026-10-29T08:00:00.000Z",
+            "updated_at": "2026-10-29T08:02:00.000Z",
+            "removed_at": null,
+            "superseded_at": null
+          }
+        }
+      }
+    },
+    {
+      "name": "server-status",
+      "command": "modelship server status --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "server_status",
+        "data": {
+          "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "desired_running": true,
+          "runtime_state": "running",
+          "host": "0.0.0.0",
+          "port": 42137,
+          "foreground": false,
+          "key_generation": 1,
+          "tls_mode": "self_signed",
+          "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "connect_endpoints": [
+            "https://10.0.0.8:42137"
+          ],
+          "last_error": null,
+          "staging_bytes_used": 0,
+          "staging_bytes_limit": 4398046511104,
+          "reclaimable_operations": 0
+        }
+      }
+    },
+    {
+      "name": "server-start-action",
+      "command": "modelship server start --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "server_action",
+        "data": {
+          "action": "start",
+          "changed": true,
+          "server": {
+            "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "desired_running": true,
+            "runtime_state": "running",
+            "host": "0.0.0.0",
+            "port": 42137,
+            "foreground": false,
+            "key_generation": 1,
+            "tls_mode": "self_signed",
+            "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "connect_endpoints": [
+              "https://10.0.0.8:42137"
+            ],
+            "last_error": null,
+            "staging_bytes_used": 0,
+            "staging_bytes_limit": 4398046511104,
+            "reclaimable_operations": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "login-success",
+      "command": "modelship login models.example.com:42137 --alias gpu-b --key-file /run/secrets/modelship-key --fingerprint bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "login_result",
+        "data": {
+          "peer": {
+            "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "alias": "gpu-b",
+            "display": "gpu-b",
+            "session_state": "active",
+            "session_expires_at": "2026-11-28T08:00:00.000Z",
+            "server_revocation": "not_needed",
+            "catalog_generation": 1,
+            "endpoints": [
+              {
+                "url": "https://models.example.com:42137",
+                "preferred": true,
+                "trust_mode": "pinned_spki",
+                "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "last_verified_ip": "10.0.0.8",
+                "verified_at": "2026-10-29T08:00:00.000Z"
+              }
+            ]
+          },
+          "session_id": "ses_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "created": true,
+          "expires_at": "2026-11-28T08:00:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "offline-logout-pending",
+      "command": "modelship logout gpu-b --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "logout_result",
+        "data": {
+          "items": [
+            {
+              "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "local_credentials_removed": true,
+              "server_revocation": "pending",
+              "result": "pending"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "remote-list",
+      "command": "modelship remote list --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "remote_list",
+        "data": {
+          "items": [
+            {
+              "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "alias": "gpu-b",
+              "display": "gpu-b",
+              "session_state": "active",
+              "session_expires_at": "2026-11-28T08:00:00.000Z",
+              "server_revocation": "not_needed",
+              "catalog_generation": 1,
+              "endpoints": [
+                {
+                  "url": "https://models.example.com:42137",
+                  "preferred": true,
+                  "trust_mode": "pinned_spki",
+                  "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                  "last_verified_ip": "10.0.0.8",
+                  "verified_at": "2026-10-29T08:00:00.000Z"
+                }
+              ]
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "remote-info",
+      "command": "modelship remote show gpu-b --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "remote_info",
+        "data": {
+          "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "alias": "gpu-b",
+          "display": "gpu-b",
+          "session_state": "active",
+          "session_expires_at": "2026-11-28T08:00:00.000Z",
+          "server_revocation": "not_needed",
+          "catalog_generation": 1,
+          "endpoints": [
+            {
+              "url": "https://models.example.com:42137",
+              "preferred": true,
+              "trust_mode": "pinned_spki",
+              "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "last_verified_ip": "10.0.0.8",
+              "verified_at": "2026-10-29T08:00:00.000Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "remote-alias-action",
+      "command": "modelship remote alias gpu-b archive-b --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "remote_action",
+        "data": {
+          "action": "alias_set",
+          "changed": true,
+          "peer": {
+            "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "alias": "archive-b",
+            "display": "archive-b",
+            "session_state": "active",
+            "session_expires_at": "2026-11-28T08:00:00.000Z",
+            "server_revocation": "not_needed",
+            "catalog_generation": 2,
+            "endpoints": [
+              {
+                "url": "https://models.example.com:42137",
+                "preferred": true,
+                "trust_mode": "pinned_spki",
+                "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+                "last_verified_ip": "10.0.0.8",
+                "verified_at": "2026-10-29T08:00:00.000Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "push-transfer-receipt",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "transfer_receipt",
+        "data": {
+          "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "local_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+          "destination_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "remote_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+          "remote_model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+          "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+          "committed_at": "2026-10-29T08:02:00.000Z"
+        }
+      }
+    },
+    {
+      "name": "commit-result-unknown",
+      "command": "modelship task --task-id tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV --watch --json",
+      "stream": true,
+      "document": {
+        "schema_version": "2",
+        "type": "error",
+        "error": {
+          "code": "REMOTE_COMMIT_UNKNOWN",
+          "message": "Commit result is unknown; reconcile the original operation before retrying.",
+          "retryable": false,
+          "action": "Log in again and retry the task to reconcile the original operation.",
+          "details": {
+            "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+            "remote_commit_status": "unknown"
+          }
+        }
+      }
+    },
+    {
+      "name": "idempotency-parameter-conflict",
+      "command": "modelship push --model-id mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV gpu-b --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "error",
+        "error": {
+          "code": "STATE_CONFLICT",
+          "message": "The operation key is already bound to different immutable parameters.",
+          "retryable": false,
+          "action": "Inspect the existing task and use its exact operation.",
+          "details": {
+            "operation_id": "op_01ARZ3NDEKTSV4RRFFQ69G5FAV"
+          }
+        }
+      }
+    },
+    {
+      "name": "non-interactive-login-requires-explicit-trust",
+      "command": "modelship login 10.0.0.8:42137 --key-file /run/secrets/modelship-key --json",
+      "stream": false,
+      "document": {
+        "schema_version": "2",
+        "type": "error",
+        "error": {
+          "code": "TLS_TRUST_REQUIRED",
+          "message": "The self-signed endpoint requires an explicit SPKI fingerprint in non-interactive mode.",
+          "retryable": false,
+          "action": "Retry with --fingerprint after verifying server status on the remote host.",
+          "details": {
+            "endpoint": "https://10.0.0.8:42137",
+            "credential_sent": false
+          }
+        }
+      }
+    }
+  ]
+}

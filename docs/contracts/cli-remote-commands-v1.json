@@ -1,0 +1,213 @@
+{
+  "schema_version": "1",
+  "commands": [
+    {
+      "path": "server start",
+      "implementation_phase": "P24",
+      "positionals": [],
+      "options": ["--host", "--port", "--foreground", "--key", "--key-file", "--tls-cert", "--tls-key"],
+      "defaults": {"host": "0.0.0.0", "port": "first_bind_zero_then_reuse", "foreground": false, "key": "generate_then_reuse", "tls": "persistent_self_signed"},
+      "conflicts": [["--key", "--key-file"], ["--tls-cert", "missing:--tls-key"], ["--tls-key", "missing:--tls-cert"]],
+      "output_types": ["server_action"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "server stop",
+      "implementation_phase": "P24",
+      "positionals": [],
+      "options": [],
+      "defaults": {},
+      "conflicts": [],
+      "output_types": ["server_action"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "server status",
+      "implementation_phase": "P24",
+      "positionals": [],
+      "options": [],
+      "defaults": {},
+      "conflicts": [],
+      "output_types": ["server_status"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "server key show",
+      "implementation_phase": "P24",
+      "positionals": [],
+      "options": [],
+      "defaults": {},
+      "conflicts": ["--json"],
+      "output_types": ["secret_text_only"],
+      "non_interactive": "requires_tty"
+    },
+    {
+      "path": "server key rotate",
+      "implementation_phase": "P24",
+      "positionals": [],
+      "options": ["--key-file"],
+      "defaults": {"key": "generate"},
+      "conflicts": [],
+      "output_types": ["server_action"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "login",
+      "implementation_phase": "P25",
+      "positionals": ["REMOTE"],
+      "options": ["--alias", "--key-file", "--key-stdin", "--fingerprint", "--ca-file"],
+      "defaults": {"scheme": "https", "port": 443, "credential_prompt": "tty_only", "trust_prompt": "tty_only"},
+      "conflicts": [["--key-file", "--key-stdin"], ["--fingerprint", "--ca-file"]],
+      "output_types": ["login_result"],
+      "non_interactive": "requires_explicit_key_and_trust_when_not_public_pki"
+    },
+    {
+      "path": "logout",
+      "implementation_phase": "P25",
+      "positionals": ["REMOTE?"],
+      "options": ["--all"],
+      "defaults": {"server_revocation": "attempt_then_persist_pending"},
+      "conflicts": [["REMOTE", "--all"]],
+      "output_types": ["logout_result"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "remote list",
+      "implementation_phase": "P25",
+      "positionals": [],
+      "options": ["--cursor", "--limit"],
+      "defaults": {"limit": 100},
+      "conflicts": [],
+      "output_types": ["remote_list"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "remote show",
+      "implementation_phase": "P25",
+      "positionals": ["REMOTE"],
+      "options": [],
+      "defaults": {},
+      "conflicts": [],
+      "output_types": ["remote_info"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "remote alias",
+      "implementation_phase": "P25",
+      "positionals": ["REMOTE", "ALIAS?"],
+      "options": ["--clear"],
+      "defaults": {},
+      "conflicts": [["ALIAS", "--clear"]],
+      "output_types": ["remote_action"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "remote set-url",
+      "implementation_phase": "P25",
+      "positionals": ["REMOTE", "HTTPS_URL"],
+      "options": ["--fingerprint", "--ca-file"],
+      "defaults": {"verify_node_id": "must_match_existing_peer"},
+      "conflicts": [["--fingerprint", "--ca-file"]],
+      "output_types": ["remote_action"],
+      "non_interactive": "requires_explicit_trust_when_not_public_pki"
+    },
+    {
+      "path": "pull",
+      "implementation_phase": "P26",
+      "positionals": ["MODEL"],
+      "options": ["--remote", "--to", "--replace", "--background"],
+      "defaults": {"remote": null, "execution": "foreground_watch"},
+      "conflicts": [["--remote", "remote_shorthand_in_MODEL"], ["--remote=builtin_hub", "hub_source_prefix_in_MODEL"]],
+      "output_types": ["model_available", "task_submitted", "task_snapshot", "task_completed", "task_failed", "task_canceled"],
+      "non_interactive": "ambiguous_target_fails"
+    },
+    {
+      "path": "push",
+      "implementation_phase": "P27",
+      "positionals": ["MODEL_TARGET?", "REMOTE?"],
+      "options": ["--model-id", "--remote", "--background"],
+      "defaults": {"execution": "foreground_watch"},
+      "conflicts": [["MODEL_TARGET", "--model-id"], ["REMOTE", "--remote"], "requires_exactly_one:MODEL_TARGET|--model-id", "requires_exactly_one:REMOTE|--remote"],
+      "output_types": ["task_submitted", "task_snapshot", "task_completed", "task_failed", "task_canceled", "transfer_receipt"],
+      "non_interactive": "ambiguous_target_fails"
+    },
+    {
+      "path": "list",
+      "implementation_phase": "P25",
+      "positionals": ["QUERY?"],
+      "options": ["--name", "--remote", "--from", "--source", "--state", "--cursor", "--limit"],
+      "defaults": {"scope": "local", "state": "all", "limit_json": 100},
+      "conflicts": [["QUERY", "--name"], ["--remote", "--from"], ["--remote", "--source"], ["--from", "--source"]],
+      "output_types": ["model_list"],
+      "non_interactive": "allowed"
+    },
+    {
+      "path": "show",
+      "implementation_phase": "P25",
+      "positionals": ["TARGET?"],
+      "options": ["--name", "--model-id", "--task-id", "--source", "--remote"],
+      "defaults": {"scope": "local"},
+      "conflicts": [
+        ["TARGET", "--name"],
+        ["TARGET", "--model-id"],
+        ["TARGET", "--task-id"],
+        ["--name", "--model-id"],
+        ["--name", "--task-id"],
+        ["--model-id", "--task-id"],
+        ["--model-id", "--source"],
+        ["--task-id", "--source"],
+        ["--task-id", "--remote"],
+        ["--source", "--remote"],
+        "requires_exactly_one:TARGET|--name|--model-id|--task-id"
+      ],
+      "output_types": ["model_info", "task_info"],
+      "non_interactive": "ambiguous_target_fails"
+    }
+  ],
+  "remote_selection": {
+    "option": "--remote",
+    "meaning": "remote_service_for_this_operation",
+    "builtin_hubs": ["modelscope", "huggingface"],
+    "builtin_matching": "exact_lowercase",
+    "pull_builtin": "existing_hub_pull_with_explicit_source",
+    "pull_builtin_model": "unprefixed_hub_ref_with_optional_revision",
+    "pull_builtin_revision_slashes": "parse_as_hub_ref_before_peer_shorthand",
+    "pull_peer": "existing_remote_pull_with_literal_model_name",
+    "pull_default": "preserve_source_order_and_colon_peer_shorthand",
+    "push_builtin_error": "INVALID_ARGUMENT",
+    "push_builtin_side_effects": "reject_before_task_or_peer_auth",
+    "duplicate_hub_source_error": "INVALID_ARGUMENT",
+    "invalid_hub_model_error": "INVALID_MODEL_REF",
+    "peer_upload_capability_error": "REMOTE_CAPABILITY_UNAVAILABLE",
+    "explicit_service_fallback": false,
+    "infer_hub_from_endpoint": false,
+    "other_commands": "unchanged"
+  },
+  "shorthand_resolution": {
+    "two_segment_model": "always_hub_pull",
+    "alias_three_segment": "rejected_without_compatibility_fallback",
+    "authority_three_segment": "rejected_without_compatibility_fallback",
+    "colon_peer": "remote_alias_or_full_node_id_prefix",
+    "https_url": "remote_root_path_plus_exactly_two_model_segments",
+    "explicit_remote_wins": false,
+    "automatic_endpoint_failover": false,
+    "automatic_hub_fallback_from_remote": false
+  },
+  "alias": {
+    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+    "reserved": ["local", "modelscope", "huggingface", "modelship"],
+    "case_normalization": false,
+    "one_per_peer": true,
+    "one_peer_per_alias": true
+  },
+  "endpoint": {
+    "schemes": ["https"],
+    "default_port": 443,
+    "allow_userinfo": false,
+    "allow_query": false,
+    "allow_fragment": false,
+    "allow_path_prefix": false,
+    "dns_normalization": "idna_ascii_lowercase_without_trailing_dot",
+    "preserve_dns_for_sni": true
+  }
+}

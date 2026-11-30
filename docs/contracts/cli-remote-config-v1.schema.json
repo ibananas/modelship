@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelship.dev/schemas/cli-remote-config-v1.schema.json",
+  "title": "ModelShip remote configuration contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "type", "data"],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "type": {"const": "remote_config"},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "server", "peers", "limits"],
+      "properties": {
+        "node_id": {"$ref": "#/$defs/nodeId"},
+        "server": {"$ref": "#/$defs/server"},
+        "peers": {"type": "array", "items": {"$ref": "#/$defs/peer"}},
+        "limits": {"$ref": "#/$defs/limits"}
+      }
+    }
+  },
+  "$defs": {
+    "nodeId": {"type": "string", "pattern": "^node_[0-9a-f]{64}$"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "nullableTimestamp": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+    "nullableString": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+    "server": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["desired_running", "runtime_state", "host", "port", "foreground", "key_generation", "tls_mode", "tls_spki_sha256", "last_error"],
+      "properties": {
+        "desired_running": {"type": "boolean"},
+        "runtime_state": {"enum": ["stopped", "starting", "running", "stopping", "failed"]},
+        "host": {"type": "string", "minLength": 1},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+        "foreground": {"type": "boolean"},
+        "key_generation": {"type": "integer", "minimum": 1},
+        "tls_mode": {"enum": ["self_signed", "provided"]},
+        "tls_spki_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "last_error": {"$ref": "#/$defs/nullableString"}
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "preferred", "trust_mode", "tls_spki_sha256", "last_verified_ip", "verified_at"],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "preferred": {"type": "boolean"},
+        "trust_mode": {"enum": ["public_pki", "private_ca", "pinned_spki"]},
+        "tls_spki_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "last_verified_ip": {"$ref": "#/$defs/nullableString"},
+        "verified_at": {"$ref": "#/$defs/timestamp"}
+      }
+    },
+    "peer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "alias", "session_state", "session_expires_at", "server_revocation", "catalog_generation", "endpoints"],
+      "properties": {
+        "node_id": {"$ref": "#/$defs/nodeId"},
+        "alias": {"oneOf": [{"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,31}$"}, {"type": "null"}]},
+        "session_state": {"enum": ["none", "active", "expired", "revoked", "pending_revocation"]},
+        "session_expires_at": {"$ref": "#/$defs/nullableTimestamp"},
+        "server_revocation": {"enum": ["not_needed", "revoked", "pending"]},
+        "catalog_generation": {"type": "integer", "minimum": 0},
+        "endpoints": {"type": "array", "maxItems": 32, "items": {"$ref": "#/$defs/endpoint"}}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_per_model", "path_bytes", "manifest_items_per_page", "manifest_page_bytes", "control_json_bytes",
+        "chunk_bytes", "stream_buffer_bytes", "per_task_file_concurrency", "per_task_chunk_concurrency",
+        "upload_streams", "receive_streams", "download_streams", "export_streams", "streams_per_peer",
+        "hash_jobs", "hash_queue", "control_requests", "reserved_control_requests", "connections", "tls_handshakes",
+        "idle_connection_seconds", "login_per_ip_per_minute", "login_global_per_minute", "login_challenges",
+        "unfinished_operations_home", "unfinished_operations_peer", "staging_bytes_operation", "staging_bytes_home",
+        "minimum_free_bytes", "metadata_base_bytes", "metadata_per_file_bytes", "metadata_per_page_bytes", "metadata_max_bytes",
+        "connect_seconds", "control_seconds", "stream_stall_seconds", "retry_initial_seconds", "retry_max_seconds",
+        "automatic_retry_window_seconds", "export_lease_seconds", "placeholder_transfer_idle_seconds"
+      ],
+      "properties": {
+        "files_per_model": {"const": 100000},
+        "path_bytes": {"const": 4096},
+        "manifest_items_per_page": {"const": 256},
+        "manifest_page_bytes": {"const": 262144},
+        "control_json_bytes": {"const": 1048576},
+        "chunk_bytes": {"const": 8388608},
+        "stream_buffer_bytes": {"const": 262144},
+        "per_task_file_concurrency": {"const": 1},
+        "per_task_chunk_concurrency": {"const": 1},
+        "upload_streams": {"const": 2},
+        "receive_streams": {"const": 2},
+        "download_streams": {"const": 2},
+        "export_streams": {"const": 2},
+        "streams_per_peer": {"const": 1},
+        "hash_jobs": {"const": 2},
+        "hash_queue": {"const": 128},
+        "control_requests": {"const": 16},
+        "reserved_control_requests": {"const": 4},
+        "connections": {"const": 64},
+        "tls_handshakes": {"const": 8},
+        "idle_connection_seconds": {"const": 30},
+        "login_per_ip_per_minute": {"const": 10},
+        "login_global_per_minute": {"const": 100},
+        "login_challenges": {"const": 100},
+        "unfinished_operations_home": {"const": 128},
+        "unfinished_operations_peer": {"const": 16},
+        "staging_bytes_operation": {"const": 1099511627776},
+        "staging_bytes_home": {"const": 4398046511104},
+        "minimum_free_bytes": {"const": 1073741824},
+        "metadata_base_bytes": {"const": 1048576},
+        "metadata_per_file_bytes": {"const": 1024},
+        "metadata_per_page_bytes": {"const": 4096},
+        "metadata_max_bytes": {"const": 134217728},
+        "connect_seconds": {"const": 10},
+        "control_seconds": {"const": 30},
+        "stream_stall_seconds": {"const": 60},
+        "retry_initial_seconds": {"const": 1},
+        "retry_max_seconds": {"const": 30},
+        "automatic_retry_window_seconds": {"const": 600},
+        "export_lease_seconds": {"const": 86400},
+        "placeholder_transfer_idle_seconds": {"const": 86400}
+      }
+    }
+  }
+}

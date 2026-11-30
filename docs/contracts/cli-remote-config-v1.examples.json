@@ -1,0 +1,99 @@
+{
+  "schema_version": "1",
+  "examples": [
+    {
+      "name": "running-server-with-two-independent-peers",
+      "command": "modelship remote list --json",
+      "document": {
+        "schema_version": "1",
+        "type": "remote_config",
+        "data": {
+          "node_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "server": {
+            "desired_running": true,
+            "runtime_state": "running",
+            "host": "0.0.0.0",
+            "port": 42137,
+            "foreground": false,
+            "key_generation": 1,
+            "tls_mode": "self_signed",
+            "tls_spki_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "last_error": null
+          },
+          "peers": [
+            {
+              "node_id": "node_cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "alias": "gpu-b",
+              "session_state": "active",
+              "session_expires_at": "2026-11-28T08:00:00Z",
+              "server_revocation": "not_needed",
+              "catalog_generation": 3,
+              "endpoints": [
+                {
+                  "url": "https://models.example.com:42137",
+                  "preferred": true,
+                  "trust_mode": "pinned_spki",
+                  "tls_spki_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                  "last_verified_ip": "10.0.0.8",
+                  "verified_at": "2026-10-29T08:00:00Z"
+                }
+              ]
+            },
+            {
+              "node_id": "node_eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "alias": "gpu-c",
+              "session_state": "pending_revocation",
+              "session_expires_at": "2026-11-28T08:00:00Z",
+              "server_revocation": "pending",
+              "catalog_generation": 1,
+              "endpoints": []
+            }
+          ],
+          "limits": {
+            "files_per_model": 100000,
+            "path_bytes": 4096,
+            "manifest_items_per_page": 256,
+            "manifest_page_bytes": 262144,
+            "control_json_bytes": 1048576,
+            "chunk_bytes": 8388608,
+            "stream_buffer_bytes": 262144,
+            "per_task_file_concurrency": 1,
+            "per_task_chunk_concurrency": 1,
+            "upload_streams": 2,
+            "receive_streams": 2,
+            "download_streams": 2,
+            "export_streams": 2,
+            "streams_per_peer": 1,
+            "hash_jobs": 2,
+            "hash_queue": 128,
+            "control_requests": 16,
+            "reserved_control_requests": 4,
+            "connections": 64,
+            "tls_handshakes": 8,
+            "idle_connection_seconds": 30,
+            "login_per_ip_per_minute": 10,
+            "login_global_per_minute": 100,
+            "login_challenges": 100,
+            "unfinished_operations_home": 128,
+            "unfinished_operations_peer": 16,
+            "staging_bytes_operation": 1099511627776,
+            "staging_bytes_home": 4398046511104,
+            "minimum_free_bytes": 1073741824,
+            "metadata_base_bytes": 1048576,
+            "metadata_per_file_bytes": 1024,
+            "metadata_per_page_bytes": 4096,
+            "metadata_max_bytes": 134217728,
+            "connect_seconds": 10,
+            "control_seconds": 30,
+            "stream_stall_seconds": 60,
+            "retry_initial_seconds": 1,
+            "retry_max_seconds": 30,
+            "automatic_retry_window_seconds": 600,
+            "export_lease_seconds": 86400,
+            "placeholder_transfer_idle_seconds": 86400
+          }
+        }
+      }
+    }
+  ]
+}

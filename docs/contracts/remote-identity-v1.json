@@ -1,0 +1,89 @@
+{
+  "schema_version": "1",
+  "algorithms": {
+    "node_signature": "Ed25519",
+    "node_id": "node_ + lowercase_hex(SHA-256(raw_32_byte_ed25519_public_key))",
+    "tls_binding": "lowercase_hex(SHA-256(leaf_certificate_subject_public_key_info_der))",
+    "bootstrap_key": "msk_ + base64url_no_padding(32_csprng_bytes)",
+    "session_token_bytes": 32,
+    "revoke_token_bytes": 32,
+    "constant_time_compare": ["bootstrap_key_digest", "session_token_digest", "revoke_token_digest"]
+  },
+  "framing": {
+    "magic_ascii": "MSRP",
+    "format_version_u8": 1,
+    "proof_kind": {"info": 1, "login": 2},
+    "header": ["magic:4_bytes", "format_version:u8", "proof_kind:u8", "field_count:u16_be"],
+    "field": ["tag:u16_be", "length:u32_be", "value:raw_bytes"],
+    "integers": "unsigned_big_endian",
+    "strings": "utf8_without_nul_termination",
+    "signature_input": "complete_framed_message_without_signature"
+  },
+  "proofs": {
+    "info": {
+      "purpose": "modelship.remote.info",
+      "signer": "server_node_key",
+      "fields": [
+        {"tag": 1, "name": "purpose", "encoding": "utf8"},
+        {"tag": 2, "name": "protocol_version", "encoding": "u16_be"},
+        {"tag": 3, "name": "client_nonce", "encoding": "32_bytes"},
+        {"tag": 4, "name": "server_node_id_digest", "encoding": "32_bytes"},
+        {"tag": 5, "name": "server_node_public_key", "encoding": "32_bytes"},
+        {"tag": 6, "name": "tls_leaf_spki_sha256", "encoding": "32_bytes"},
+        {"tag": 7, "name": "key_generation", "encoding": "u64_be"},
+        {"tag": 8, "name": "expires_at_unix_seconds", "encoding": "u64_be"}
+      ]
+    },
+    "login": {
+      "purpose": "modelship.remote.login",
+      "signer": "client_node_key",
+      "challenge_ttl_seconds": 60,
+      "allowed_clock_skew_seconds": 30,
+      "single_use": true,
+      "fields": [
+        {"tag": 1, "name": "purpose", "encoding": "utf8"},
+        {"tag": 2, "name": "protocol_version", "encoding": "u16_be"},
+        {"tag": 3, "name": "client_node_id_digest", "encoding": "32_bytes"},
+        {"tag": 4, "name": "server_node_id_digest", "encoding": "32_bytes"},
+        {"tag": 5, "name": "tls_leaf_spki_sha256", "encoding": "32_bytes"},
+        {"tag": 6, "name": "challenge_nonce", "encoding": "32_bytes"},
+        {"tag": 7, "name": "key_generation", "encoding": "u64_be"},
+        {"tag": 8, "name": "expires_at_unix_seconds", "encoding": "u64_be"}
+      ]
+    }
+  },
+  "connection_requirements": {
+    "credential_before_tls_trust": false,
+    "credential_before_info_proof": false,
+    "automatic_redirects": false,
+    "cross_authority_credential_forwarding": false,
+    "verify_each_new_tls_connection": true,
+    "reverify_before_accepting_changed_spki": true,
+    "tls_termination_proxy": false,
+    "tcp_tls_passthrough": true
+  },
+  "test_vectors": [
+    {
+      "name": "info-proof-rfc8032-key",
+      "proof_kind": "info",
+      "test_only_private_seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+      "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "node_id": "node_21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
+      "tls_spki_sha256": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "message_hex": "4d535250010100080001000000156d6f64656c736869702e72656d6f74652e696e666f0002000000020001000300000020000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00040000002021fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9000500000020d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a000600000020a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf0007000000080000000000000007000800000008000000006b36ec80",
+      "message_sha256": "fea4bc1b098089f82cbafc4ca8de19d45dd69b1ccdd82f3492f2d8e9ca34d62b",
+      "signature_hex": "77b016cb315e194da4c589c558d0c1455e64033f1c9916dde5ff03594c65d6af24c149f8ca1ec6a0135aa1cabf0a09b42079c8fce252f375bfdb1c497beccd03"
+    },
+    {
+      "name": "login-proof-rfc8032-key",
+      "proof_kind": "login",
+      "test_only_private_seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+      "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+      "node_id": "node_21fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b9",
+      "tls_spki_sha256": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "message_hex": "4d535250010200080001000000166d6f64656c736869702e72656d6f74652e6c6f67696e000200000002000100030000002021fe31dfa154a261626bf854046fd2271b7bed4b6abe45aa58877ef47f9721b90004000000205555555555555555555555555555555555555555555555555555555555555555000500000020a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf000600000020202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f0007000000080000000000000007000800000008000000006b36ec80",
+      "message_sha256": "86b85bf03f9741a24f8171077688b170229da386af156dafffee123055733fc2",
+      "signature_hex": "e16c5e23504244c3025a7df5c53277f3e651bffd1bfee6d04a53fd7e1831ad552217a83fa5a81b3d91c8dce128bc5a1870d27d8c68b74b8b6b259e8f268f0701"
+    }
+  ]
+}

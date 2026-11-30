@@ -1,0 +1,28 @@
+# Current delivery documentation and one active version of each contract/QA input.
+# Replace superseded inputs after migrating coverage; retain history in checkpoints.
+docs/commands.md
+docs/contracts/acceptance-traceability-v1.json
+docs/contracts/cli-config-v3.examples.json
+docs/contracts/cli-config-v3.schema.json
+docs/contracts/cli-error-catalog-v2.json
+docs/contracts/cli-model-list-v3.examples.json
+docs/contracts/cli-model-list-v3.schema.json
+docs/contracts/cli-output-v2.examples.json
+docs/contracts/cli-output-v2.schema.json
+docs/contracts/cli-remote-commands-v1.json
+docs/contracts/cli-remote-config-v1.examples.json
+docs/contracts/cli-remote-config-v1.schema.json
+docs/contracts/ipc-v8.examples.json
+docs/contracts/ipc-v8.schema.json
+docs/contracts/registry-v2-fresh-contract-v1.json
+docs/contracts/remote-api-v1.examples.json
+docs/contracts/remote-api-v1.openapi.json
+docs/contracts/remote-dependencies-v1.json
+docs/contracts/remote-identity-v1.json
+docs/contracts/remote-manifest-v1.examples.json
+docs/contracts/remote-manifest-v1.schema.json
+docs/credentials-and-security.md
+docs/installation.md
+docs/known-limitations.md
+docs/recovery.md
+docs/release-notes-v0.4.7.md

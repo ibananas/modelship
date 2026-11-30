@@ -1,0 +1,452 @@
+{
+  "schema_version": "3",
+  "examples": [
+    {
+      "name": "hub-only-local-catalog",
+      "command": "modelship list --state all --json",
+      "document": {
+        "schema_version": "3",
+        "type": "model_list",
+        "data": {
+          "scope": "local",
+          "remote_peer_id": null,
+          "items": [
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "name": "Qwen/Qwen3",
+              "source": "huggingface",
+              "source_display": "huggingface",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "requested_revision": "main",
+              "resolved_revision": "0123456789abcdef",
+              "content_digest": null,
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/huggingface/Qwen/Qwen3/0123456789abcdef",
+              "size_bytes": 3,
+              "file_count": 1,
+              "progress": {
+                "bytes_total": 3,
+                "bytes_completed": 3,
+                "files_total": 1,
+                "files_completed": 1,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:00:00.000Z",
+              "updated_at": "2026-10-29T08:01:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            },
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAT",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAT",
+              "name": "Qwen/Qwen3-ModelScope",
+              "source": "modelscope",
+              "source_display": "modelscope",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "requested_revision": "master",
+              "resolved_revision": "fedcba9876543210",
+              "content_digest": null,
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/modelscope/Qwen/Qwen3-ModelScope/fedcba9876543210",
+              "size_bytes": 4,
+              "file_count": 1,
+              "progress": {
+                "bytes_total": 4,
+                "bytes_completed": 4,
+                "files_total": 1,
+                "files_completed": 1,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:00:30.000Z",
+              "updated_at": "2026-10-29T08:01:30.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "local-only-local-catalog",
+      "command": "modelship list --source local --json",
+      "document": {
+        "schema_version": "3",
+        "type": "model_list",
+        "data": {
+          "scope": "local",
+          "remote_peer_id": null,
+          "items": [
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "name": "qwen-local",
+              "source": "local",
+              "source_display": "local",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "requested_revision": null,
+              "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+              "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/local/f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "size_bytes": 5,
+              "file_count": 2,
+              "progress": {
+                "bytes_total": 5,
+                "bytes_completed": 5,
+                "files_total": 2,
+                "files_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:02:00.000Z",
+              "updated_at": "2026-10-29T08:03:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "remote-peer-catalog",
+      "command": "modelship list --remote gpu-b --json",
+      "document": {
+        "schema_version": "3",
+        "type": "model_list",
+        "data": {
+          "scope": "remote",
+          "remote_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "items": [
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "name": "Qwen/Qwen3-remote",
+              "source": "modelship",
+              "source_display": "gpu-b",
+              "source_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "source_alias": "gpu-b",
+              "source_ip": "10.0.0.8",
+              "source_endpoint": "https://models.example.com:42137",
+              "remote_origin": {
+                "source": "huggingface",
+                "name": "Qwen/Qwen3",
+                "resolved_revision": "0123456789abcdef",
+                "source_peer_id": null,
+                "description": "direct source reported by gpu-b"
+              },
+              "requested_revision": null,
+              "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+              "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": null,
+              "final_path": null,
+              "size_bytes": 5,
+              "file_count": 2,
+              "progress": {
+                "bytes_total": 5,
+                "bytes_completed": 5,
+                "files_total": 2,
+                "files_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:04:00.000Z",
+              "updated_at": "2026-10-29T08:05:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "mixed-local-catalog",
+      "command": "modelship list --state all --limit 100 --json",
+      "document": {
+        "schema_version": "3",
+        "type": "model_list",
+        "data": {
+          "scope": "local",
+          "remote_peer_id": null,
+          "items": [
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "name": "Qwen/Qwen3",
+              "source": "huggingface",
+              "source_display": "huggingface",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "requested_revision": "main",
+              "resolved_revision": "0123456789abcdef",
+              "content_digest": null,
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/huggingface/Qwen/Qwen3/0123456789abcdef",
+              "size_bytes": 3,
+              "file_count": 1,
+              "progress": {
+                "bytes_total": 3,
+                "bytes_completed": 3,
+                "files_total": 1,
+                "files_completed": 1,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:00:00.000Z",
+              "updated_at": "2026-10-29T08:01:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            },
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "name": "qwen-local",
+              "source": "local",
+              "source_display": "local",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "requested_revision": null,
+              "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+              "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/local/f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "size_bytes": 5,
+              "file_count": 2,
+              "progress": {
+                "bytes_total": 5,
+                "bytes_completed": 5,
+                "files_total": 2,
+                "files_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:02:00.000Z",
+              "updated_at": "2026-10-29T08:03:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            },
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "name": "Qwen/Qwen3-remote",
+              "source": "modelship",
+              "source_display": "gpu-b",
+              "source_peer_id": "node_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "source_alias": "gpu-b",
+              "source_ip": "10.0.0.8",
+              "source_endpoint": "https://models.example.com:42137",
+              "remote_origin": {
+                "source": "huggingface",
+                "name": "Qwen/Qwen3",
+                "resolved_revision": "0123456789abcdef",
+                "source_peer_id": null,
+                "description": "direct source reported by gpu-b"
+              },
+              "requested_revision": null,
+              "resolved_revision": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70",
+              "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/local/f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+              "size_bytes": 5,
+              "file_count": 2,
+              "progress": {
+                "bytes_total": 5,
+                "bytes_completed": 5,
+                "files_total": 2,
+                "files_completed": 2,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-10-29T08:04:00.000Z",
+              "updated_at": "2026-10-29T08:05:00.000Z",
+              "removed_at": null,
+              "superseded_at": null
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "model-list-availability",
+      "command": "modelship list --state all --limit 100 --json",
+      "document": {
+        "schema_version": "3",
+        "type": "model_list",
+        "data": {
+          "items": [
+            {
+              "model_id": null,
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+              "name": "qwen-local",
+              "source": "local",
+              "requested_revision": null,
+              "resolved_revision": null,
+              "label": null,
+              "state": "pending",
+              "ownership": "external",
+              "storage_root": "/data/models/qwen-local",
+              "final_path": null,
+              "size_bytes": 4096,
+              "file_count": 2,
+              "progress": {
+                "bytes_total": 4096,
+                "bytes_completed": 2048,
+                "files_total": 2,
+                "files_completed": 1,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 50.0,
+                "current_file": "model.safetensors"
+              },
+              "created_at": "2026-08-25T01:00:00.000Z",
+              "updated_at": "2026-08-25T01:01:00.000Z",
+              "removed_at": null,
+              "superseded_at": null,
+              "source_display": "local",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "content_digest": null
+            },
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAW",
+              "name": "Qwen/Qwen3-14B-AWQ",
+              "source": "modelscope",
+              "requested_revision": "main",
+              "resolved_revision": "5a6fa840",
+              "label": null,
+              "state": "missing",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/modelscope/Qwen/Qwen3-14B-AWQ/5a6fa840",
+              "size_bytes": 9985798963,
+              "file_count": 18,
+              "progress": {
+                "bytes_total": 9985798963,
+                "bytes_completed": 5072785874,
+                "files_total": 18,
+                "files_completed": 9,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 50.8,
+                "current_file": "model-00005-of-00009.safetensors"
+              },
+              "created_at": "2026-08-25T02:00:00.000Z",
+              "updated_at": "2026-08-25T02:05:00.000Z",
+              "removed_at": null,
+              "superseded_at": null,
+              "source_display": "modelscope",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "content_digest": null
+            },
+            {
+              "model_id": "mdl_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "latest_task_id": "tsk_01ARZ3NDEKTSV4RRFFQ69G5FAX",
+              "name": "Qwen/Qwen3-4B-GGUF",
+              "source": "modelscope",
+              "requested_revision": "main",
+              "resolved_revision": "427bc8a4",
+              "label": null,
+              "state": "ready",
+              "ownership": "managed",
+              "storage_root": "/models",
+              "final_path": "/models/modelscope/Qwen/Qwen3-4B-GGUF/427bc8a4",
+              "size_bytes": 15784004813,
+              "file_count": 5,
+              "progress": {
+                "bytes_total": 15784004813,
+                "bytes_completed": 15784004813,
+                "files_total": 5,
+                "files_completed": 5,
+                "speed_bytes_per_second": null,
+                "eta_seconds": null,
+                "percent": 100.0,
+                "current_file": null
+              },
+              "created_at": "2026-08-25T03:00:00.000Z",
+              "updated_at": "2026-08-25T03:10:00.000Z",
+              "removed_at": null,
+              "superseded_at": null,
+              "source_display": "modelscope",
+              "source_peer_id": null,
+              "source_alias": null,
+              "source_ip": null,
+              "source_endpoint": null,
+              "remote_origin": null,
+              "content_digest": null
+            }
+          ],
+          "next_cursor": null,
+          "scope": "local",
+          "remote_peer_id": null
+        }
+      }
+    }
+  ]
+}

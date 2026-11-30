@@ -1,0 +1,38 @@
+name: modelship
+
+services:
+  modelship:
+    image: "${MODELSHIP_IMAGE:?set MODELSHIP_IMAGE to an image containing /opt/modelship/bin}"
+    init: true
+    read_only: true
+    restart: unless-stopped
+    user: "${MODELSHIP_UID:-1000}:${MODELSHIP_GID:-1000}"
+    entrypoint: ["/opt/modelship/bin/modelship"]
+    command:
+      - server
+      - start
+      - --foreground
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8443"
+      - --json
+    environment:
+      HOME: /var/lib/modelship
+      MODELSHIP_HOME: /var/lib/modelship/home
+      MODELSHIP_WORKER_PYTHON: /opt/modelship/lib/modelship/venv/bin/python
+    ports:
+      - "${MODELSHIP_PUBLISHED_PORT:-8443}:8443"
+    volumes:
+      - type: bind
+        source: "${MODELSHIP_HOME_DIR:?set MODELSHIP_HOME_DIR}"
+        target: /var/lib/modelship/home
+      - type: bind
+        source: "${MODELSHIP_STORAGE_DIR:?set MODELSHIP_STORAGE_DIR}"
+        target: /var/lib/modelship/storage
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

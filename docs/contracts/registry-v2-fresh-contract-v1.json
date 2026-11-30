@@ -1,0 +1,173 @@
+{
+  "schema_version": "1",
+  "initialization": "fresh-only",
+  "sql_file": "crates/modelship-core/src/v1/registry_v2.sql",
+  "identity": {
+    "application_id": 1297303601,
+    "user_version": 2,
+    "schema_version": "2",
+    "fingerprint": "modelship-registry-v2-p24-remote-20261029"
+  },
+  "schema_sha256": "dfebc390101d8beb6fbbe4e91d4ff8d420b2432b09781eefc04f36b272264f6f",
+  "schema_digest_format": "sqlite-master-v1: ordered type,name,tbl_name,sql; remove double identifier quotes; collapse whitespace; compact ASCII JSON; SHA-256",
+  "schema_object_count": 53,
+  "tables": [
+    "client_sessions",
+    "export_files",
+    "export_manifest_pages",
+    "export_sessions",
+    "local_managed_objects",
+    "model_files",
+    "models",
+    "registry_metadata",
+    "registry_runtime",
+    "remote_endpoints",
+    "remote_identity",
+    "remote_peers",
+    "server_sessions",
+    "server_settings",
+    "task_delete_intents",
+    "task_events",
+    "task_files",
+    "task_requests",
+    "task_source_attempts",
+    "tasks",
+    "transfer_files",
+    "transfer_manifest_pages",
+    "transfer_sessions"
+  ],
+  "runner": {
+    "requires_exclusive_home_lock": true,
+    "single_transaction": true,
+    "unknown_fingerprint": "REGISTRY_SCHEMA_MISMATCH_ZERO_WRITE",
+    "existing_current_schema": "reopen_without_migration",
+    "postchecks": [
+      "quick_check",
+      "integrity_check",
+      "foreign_key_check"
+    ],
+    "recovery_order": [
+      "commit_journal",
+      "stale_tasks",
+      "task_delete_intents",
+      "credential_references",
+      "local_ipc_and_scheduler",
+      "desired_listener"
+    ]
+  },
+  "task_states": [
+    "queued",
+    "resolving",
+    "downloading",
+    "copying",
+    "uploading",
+    "receiving",
+    "committing",
+    "verifying",
+    "completed",
+    "failed",
+    "canceled"
+  ],
+  "task_kinds": {
+    "pull_hub": {
+      "kind": "pull",
+      "remote_peer_id": "null",
+      "model_id": "required_at_creation",
+      "normal_edges": [
+        "queued->resolving",
+        "queued->downloading",
+        "resolving->downloading",
+        "downloading->resolving",
+        "resolving->verifying",
+        "downloading->verifying",
+        "verifying->completed"
+      ]
+    },
+    "pull_modelship": {
+      "kind": "pull",
+      "remote_peer_id": "required",
+      "model_id": "nullable_only_before_downloading",
+      "normal_edges": [
+        "queued->resolving",
+        "resolving->downloading",
+        "downloading->resolving",
+        "resolving->verifying",
+        "downloading->verifying",
+        "verifying->completed"
+      ]
+    },
+    "import": {
+      "kind": "import",
+      "model_id": "required_when_completed",
+      "normal_edges": [
+        "queued->resolving",
+        "resolving->copying",
+        "resolving->verifying",
+        "copying->verifying",
+        "verifying->completed"
+      ]
+    },
+    "push": {
+      "kind": "push",
+      "model_id": "local_source_required",
+      "normal_edges": [
+        "queued->resolving",
+        "resolving->uploading",
+        "uploading->committing",
+        "committing->completed"
+      ]
+    },
+    "receive": {
+      "kind": "receive",
+      "model_id": "required_at_creation",
+      "normal_edges": [
+        "queued->receiving",
+        "receiving->verifying",
+        "verifying->completed"
+      ]
+    }
+  },
+  "common_edges": {
+    "failure_from": [
+      "queued",
+      "resolving",
+      "downloading",
+      "copying",
+      "uploading",
+      "receiving",
+      "committing",
+      "verifying"
+    ],
+    "cancel_from": [
+      "queued",
+      "resolving",
+      "downloading",
+      "copying",
+      "uploading",
+      "receiving",
+      "verifying"
+    ],
+    "recovery_to_queued_from": [
+      "resolving",
+      "downloading",
+      "copying",
+      "uploading",
+      "receiving",
+      "committing",
+      "verifying"
+    ],
+    "committing_cancel_result": "failed_REMOTE_COMMIT_UNKNOWN_unless_peer_proves_not_committed"
+  },
+  "transfer_authority": {
+    "task_table_is_progress_authority": true,
+    "transfer_session_duplicates_task_status": false,
+    "receipt_is_immutable": true,
+    "commit_decision_field": "transfer_sessions.commit_decided_at",
+    "completed_atomic_fields": [
+      "models.state=ready",
+      "tasks.status=completed",
+      "transfer_sessions.lifecycle_state=completed",
+      "transfer_sessions.receipt_*"
+    ]
+  }
+}

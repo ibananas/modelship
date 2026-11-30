@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tracked delivery inputs
+        run: python3 tools/phase5/source_inputs.py check --require-git
+      - uses: dtolnay/rust-toolchain@1.91.1
+        with:
+          components: clippy,rustfmt,llvm-tools-preview
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov@0.8.7
+      - name: Cache locked Cargo inputs for offline contract checks
+        run: cargo fetch --locked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install worker
+        run: |
+          python -m pip install -r python/modelship-worker/requirements.lock
+          python -m pip install --no-build-isolation --no-deps -e python/modelship-worker
+      - name: Format
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        env:
+          MODELSHIP_WORKER_PYTHON: python
+        run: cargo test --workspace
+      - name: Core coverage
+        run: make coverage-rust PYTHON=python
+      - name: MVP E2E
+        run: make acceptance PYTHON=python
+      - name: Non-functional acceptance
+        run: make nonfunctional PYTHON=python
+      - name: Security, license, and MVP scope audit
+        run: make audit PYTHON=python
+
+  python:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tracked delivery inputs
+        run: python3 tools/phase5/source_inputs.py check --require-git
+      - uses: dtolnay/rust-toolchain@1.91.1
+      - name: Cache locked Cargo inputs for offline contract checks
+        run: cargo fetch --locked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install worker
+        run: |
+          python -m pip install -r python/modelship-worker/requirements.lock
+          python -m pip install --no-build-isolation --no-deps -e python/modelship-worker
+      - name: Lint
+        run: |
+          python -m ruff format --check python/modelship-worker tools
+          python -m ruff check python/modelship-worker tools
+      - name: Test
+        run: make test-python PYTHON=python
+      - name: Adapter coverage
+        run: make coverage-python PYTHON=python
+
+  release-install:
+    needs: [rust, python]
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tracked delivery inputs
+        run: python3 tools/phase5/source_inputs.py check --require-git
+      - uses: dtolnay/rust-toolchain@1.91.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install locked worker dependencies
+        run: |
+          python -m pip install -r python/modelship-worker/requirements.lock
+          python -m pip install --no-build-isolation --no-deps -e python/modelship-worker
+      - name: Build self-contained release candidate
+        run: make release PYTHON=python TARGET=x86_64-unknown-linux-gnu
+      - name: Offline install and uninstall acceptance
+        run: make install-e2e PYTHON=python TARGET=x86_64-unknown-linux-gnu
+      - name: Verify release artifact
+        id: artifact
+        run: ./packaging/ci-artifact.sh x86_64 > "$GITHUB_OUTPUT"
+      - name: Upload Ubuntu 24.04 release candidate
+        if: matrix.os == 'ubuntu-24.04'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          if-no-files-found: error
+          path: |
+            ${{ steps.artifact.outputs.archive }}
+            dist/SHA256SUMS
+
+  release-install-arm64:
+    needs: [rust, python]
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: quay.io/pypa/manylinux_2_28_aarch64@sha256:b9dd5b2d6885fae144119ac934978003bcc413087ea08f602a960257205ec246
+    env:
+      PYTHON_BIN: /opt/python/cp310-cp310/bin/python
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tracked delivery inputs
+        run: '"$PYTHON_BIN" tools/phase5/source_inputs.py check --require-git'
+      - uses: dtolnay/rust-toolchain@1.91.1
+      - name: Install locked worker dependencies
+        run: |
+          "$PYTHON_BIN" -m pip install -r python/modelship-worker/requirements.lock
+          "$PYTHON_BIN" -m pip install --no-build-isolation --no-deps -e python/modelship-worker
+      - name: Build self-contained ARM64 release candidate on glibc 2.28
+        run: make release PYTHON="$PYTHON_BIN" TARGET=aarch64-unknown-linux-gnu
+      - name: Offline install and uninstall acceptance
+        run: make install-e2e PYTHON="$PYTHON_BIN" TARGET=aarch64-unknown-linux-gnu
+      - name: Verify release artifact
+        id: artifact
+        run: ./packaging/ci-artifact.sh aarch64 > "$GITHUB_OUTPUT"
+      - name: Upload ARM64 release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          if-no-files-found: error
+          path: |
+            ${{ steps.artifact.outputs.archive }}
+            dist/SHA256SUMS

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "encoding": {
+    "domain_hex": "6d6f64656c736869702d72656d6f74652d6d616e69666573742d706167652d763100",
+    "integer_byte_order": "big_endian",
+    "page_fields": ["operation_id:u16_length+utf8", "page_index:u32", "final_page:u8", "total_files:u64", "total_size_bytes:u64", "content_digest:32_bytes", "item_count:u16"],
+    "item_fields": ["file_index:u64", "relative_path:u32_length+utf8", "size_bytes:u64", "sha256:32_bytes"]
+  },
+  "examples": [
+    {
+      "name": "first-page",
+      "encoded_page_hex": "6d6f64656c736869702d72656d6f74652d6d616e69666573742d706167652d763100001e6578705f303141525a334e44454b54535634525246465136394735464156000000000000000000000000020000000000000005f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a000100000000000000000000000b636f6e6669672e6a736f6e000000000000000244136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "document": {
+        "schema_version": "1",
+        "operation_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "page_index": 0,
+        "final_page": false,
+        "total_files": 2,
+        "total_size_bytes": 5,
+        "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+        "page_digest": "9996294ed91d48fb8c5dc69c2fa2a4208229bf6141bfc2e8080fd50bb1f0f6b9",
+        "items": [
+          {"file_index": 0, "relative_path": "config.json", "size_bytes": 2, "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"}
+        ]
+      }
+    },
+    {
+      "name": "final-page",
+      "encoded_page_hex": "6d6f64656c736869702d72656d6f74652d6d616e69666573742d706167652d763100001e6578705f303141525a334e44454b54535634525246465136394735464156000000010100000000000000020000000000000005f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a0001000000000000000100000011776569676874732f6d6f64656c2e62696e0000000000000003ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "document": {
+        "schema_version": "1",
+        "operation_id": "exp_01ARZ3NDEKTSV4RRFFQ69G5FAV",
+        "page_index": 1,
+        "final_page": true,
+        "total_files": 2,
+        "total_size_bytes": 5,
+        "content_digest": "f43d7ee79f1597a36c50e08a4a3fc0308fcecb70e2aa02a62adfd922b12bec1a",
+        "page_digest": "ef12ef229af51cbc401ab138e0fa367cbff6648bc7f282eecdf56c9038c7fa7a",
+        "items": [
+          {"file_index": 1, "relative_path": "weights/model.bin", "size_bytes": 3, "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+        ]
+      }
+    }
+  ]
+}

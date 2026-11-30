@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modelship.dev/schemas/cli-model-list-v3.schema.json",
+  "title": "ModelShip model_list output contract v3",
+  "description": "Closed local or remote model list with stable peer source fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "type", "data"],
+  "properties": {
+    "schema_version": {"const": "3"},
+    "type": {"const": "model_list"},
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "remote_peer_id", "items", "next_cursor"],
+      "properties": {
+        "scope": {"enum": ["local", "remote"]},
+        "remote_peer_id": {"oneOf": [{"$ref": "#/$defs/nodeId"}, {"type": "null"}]},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/modelListItem"}},
+        "next_cursor": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"scope": {"const": "local"}}, "required": ["scope"]},
+          "then": {"properties": {"remote_peer_id": {"type": "null"}}},
+          "else": {"properties": {"remote_peer_id": {"$ref": "#/$defs/nodeId"}}}
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "modelId": {"type": "string", "pattern": "^mdl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "taskId": {"type": "string", "pattern": "^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "nodeId": {"type": "string", "pattern": "^node_[0-9a-f]{64}$"},
+    "timestamp": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"},
+    "absolutePath": {"type": "string", "minLength": 1, "pattern": "^/"},
+    "source": {"enum": ["modelscope", "huggingface", "local", "modelship"]},
+    "ownership": {"enum": ["managed", "external"]},
+    "modelAvailability": {"enum": ["ready", "pending", "missing"]},
+    "nullableString": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+    "nullableDigest": {"oneOf": [{"type": "string", "pattern": "^[0-9a-f]{64}$"}, {"type": "null"}]},
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes_total", "bytes_completed", "files_total", "files_completed", "speed_bytes_per_second", "eta_seconds", "percent", "current_file"],
+      "properties": {
+        "bytes_total": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "bytes_completed": {"type": "integer", "minimum": 0},
+        "files_total": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "files_completed": {"type": "integer", "minimum": 0},
+        "speed_bytes_per_second": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "eta_seconds": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "percent": {"oneOf": [{"type": "number", "minimum": 0, "maximum": 100}, {"type": "null"}]},
+        "current_file": {"oneOf": [{"type": "string"}, {"type": "null"}]}
+      }
+    },
+    "remoteOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "name", "resolved_revision", "source_peer_id", "description"],
+      "properties": {
+        "source": {"$ref": "#/$defs/source"},
+        "name": {"type": "string", "minLength": 1, "maxLength": 128},
+        "resolved_revision": {"$ref": "#/$defs/nullableString"},
+        "source_peer_id": {"oneOf": [{"$ref": "#/$defs/nodeId"}, {"type": "null"}]},
+        "description": {"type": "string", "maxLength": 4096}
+      }
+    },
+    "modelListItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id", "latest_task_id", "name", "source", "source_display", "source_peer_id", "source_alias", "source_ip", "source_endpoint", "remote_origin",
+        "requested_revision", "resolved_revision", "content_digest", "label", "state", "ownership", "storage_root", "final_path", "size_bytes", "file_count",
+        "progress", "created_at", "updated_at", "removed_at", "superseded_at"
+      ],
+      "properties": {
+        "model_id": {"oneOf": [{"$ref": "#/$defs/modelId"}, {"type": "null"}]},
+        "latest_task_id": {"$ref": "#/$defs/taskId"},
+        "name": {"type": "string", "minLength": 1},
+        "source": {"$ref": "#/$defs/source"},
+        "source_display": {"type": "string", "minLength": 1},
+        "source_peer_id": {"oneOf": [{"$ref": "#/$defs/nodeId"}, {"type": "null"}]},
+        "source_alias": {"$ref": "#/$defs/nullableString"},
+        "source_ip": {"$ref": "#/$defs/nullableString"},
+        "source_endpoint": {"oneOf": [{"type": "string", "format": "uri", "pattern": "^https://"}, {"type": "null"}]},
+        "remote_origin": {"oneOf": [{"$ref": "#/$defs/remoteOrigin"}, {"type": "null"}]},
+        "requested_revision": {"$ref": "#/$defs/nullableString"},
+        "resolved_revision": {"$ref": "#/$defs/nullableString"},
+        "content_digest": {"$ref": "#/$defs/nullableDigest"},
+        "label": {"oneOf": [{"type": "string", "maxLength": 256}, {"type": "null"}]},
+        "state": {"$ref": "#/$defs/modelAvailability"},
+        "ownership": {"$ref": "#/$defs/ownership"},
+        "storage_root": {"oneOf": [{"$ref": "#/$defs/absolutePath"}, {"type": "null"}]},
+        "final_path": {"oneOf": [{"$ref": "#/$defs/absolutePath"}, {"type": "null"}]},
+        "size_bytes": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "file_count": {"oneOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+        "progress": {"$ref": "#/$defs/progress"},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "updated_at": {"$ref": "#/$defs/timestamp"},
+        "removed_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "superseded_at": {"oneOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"source": {"const": "modelship"}}},
+          "then": {"properties": {"source_peer_id": {"$ref": "#/$defs/nodeId"}, "content_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}},
+          "else": {"properties": {"source_peer_id": {"type": "null"}, "source_alias": {"type": "null"}, "source_ip": {"type": "null"}, "source_endpoint": {"type": "null"}, "remote_origin": {"type": "null"}}}
+        }
+      ]
+    }
+  }
+}

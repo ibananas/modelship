@@ -1,0 +1,197 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ModelShip Remote API",
+    "version": "1.0.0",
+    "description": "Authenticated HTTP/1.1 API for ModelShip peer catalog and sequential model transfer. TLS terminates at the ModelShip listener."
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "security": [{"bearerAuth": []}],
+  "x-modelship-transport": {"http_versions":["1.1"],"tls_termination":"modelship_listener","tcp_tls_passthrough":true,"tls_termination_proxy":false,"automatic_redirects":false,"max_control_json_bytes":1048576,"max_upload_request_bytes":8388608},
+  "x-modelship-capabilities": [
+    {"name":"info","enabled_phase":"P24"},
+    {"name":"auth","enabled_phase":"P25"},
+    {"name":"catalog","enabled_phase":"P25"},
+    {"name":"export","enabled_phase":"P26"},
+    {"name":"download","enabled_phase":"P26"},
+    {"name":"upload","enabled_phase":"P27"}
+  ],
+  "paths": {
+    "/api/v1/info": {
+      "get": {
+        "operationId": "getInfo",
+        "security": [],
+        "x-modelship-capability": "info",
+        "x-modelship-errors": ["INVALID_ARGUMENT","TLS_VERIFICATION_FAILED","REMOTE_PROTOCOL_MISMATCH","RATE_LIMITED"],
+        "parameters": [{"name":"nonce","in":"query","required":true,"schema":{"type":"string","pattern":"^[A-Za-z0-9_-]{43}$"}}],
+        "responses": {"200":{"description":"Node and actual TLS SPKI proof","content":{"application/json":{"schema":{"$ref":"#/components/schemas/InfoResponse"}}}},"400":{"$ref":"#/components/responses/Error"},"426":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/auth/challenges": {
+      "post": {
+        "operationId": "createAuthChallenge",
+        "security": [],
+        "x-modelship-capability": "auth",
+        "x-modelship-errors": ["INVALID_ARGUMENT","RATE_LIMITED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeRequest"}}}},
+        "responses": {"201":{"description":"One-use 60 second challenge","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChallengeResponse"}}}},"400":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/auth/sessions": {
+      "post": {
+        "operationId": "createAuthSession",
+        "security": [],
+        "x-modelship-capability": "auth",
+        "x-modelship-errors": ["INVALID_ARGUMENT","AUTH_INVALID","AUTH_EXPIRED","AUTH_REVOKED","RATE_LIMITED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionRequest"}}}},
+        "responses": {"201":{"description":"Independent client session","content":{"application/json":{"schema":{"$ref":"#/components/schemas/SessionResponse"}}}},"400":{"$ref":"#/components/responses/Error"},"401":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/auth/revoke": {
+      "post": {
+        "operationId": "revokeAuthSession",
+        "security": [],
+        "x-modelship-capability": "auth",
+        "x-modelship-errors": ["INVALID_ARGUMENT","AUTH_INVALID","AUTH_EXPIRED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/RevokeRequest"}}}},
+        "responses": {"200":{"description":"Revoked or already revoked","content":{"application/json":{"schema":{"$ref":"#/components/schemas/RevokeResponse"}}}},"400":{"$ref":"#/components/responses/Error"},"401":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "operationId": "listModels",
+        "x-modelship-capability": "catalog",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","INVALID_CURSOR","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/Cursor"},{"$ref":"#/components/parameters/Limit"}],
+        "responses": {"200":{"description":"Complete keyset page of exportable models","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ModelPage"}}}},"400":{"$ref":"#/components/responses/Error"},"401":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/models/resolve": {
+      "post": {
+        "operationId": "resolveModels",
+        "x-modelship-capability": "catalog",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","INVALID_ARGUMENT","INVALID_CURSOR","MODEL_NOT_FOUND","TARGET_AMBIGUOUS","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ResolveRequest"}}}},
+        "responses": {"200":{"description":"Bound candidate page","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ModelPage"}}}},"400":{"$ref":"#/components/responses/Error"},"401":{"$ref":"#/components/responses/Error"},"404":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/exports": {
+      "post": {
+        "operationId": "createExport",
+        "x-modelship-capability": "export",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","MODEL_NOT_FOUND","STATE_CONFLICT","SOURCE_CHANGED","TRANSFER_BUSY","TRANSFER_OPERATION_LIMIT","TRANSFER_STORAGE_LIMIT","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateExportRequest"}}}},
+        "responses": {"200":{"description":"Existing export is ready","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ExportStatus"}}}},"202":{"description":"Export persisted and preparing","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ExportStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"404":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"},"507":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/exports/{export_id}": {
+      "parameters": [{"$ref":"#/components/parameters/ExportId"}],
+      "get": {
+        "operationId": "getExport",
+        "x-modelship-capability": "export",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TRANSFER_EXPIRED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "responses": {"200":{"description":"Persistent export state","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ExportStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"410":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      },
+      "delete": {
+        "operationId": "releaseExport",
+        "x-modelship-capability": "export",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","STATE_CONFLICT","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "responses": {"200":{"description":"Released or already released","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ExportStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/exports/{export_id}/manifest": {
+      "get": {
+        "operationId": "getExportManifest",
+        "x-modelship-capability": "export",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","INVALID_CURSOR","TRANSFER_EXPIRED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/ExportId"},{"$ref":"#/components/parameters/Cursor"}],
+        "responses": {"200":{"description":"Frozen manifest page","content":{"application/json":{"schema":{"$ref":"remote-manifest-v1.schema.json"}}}},"400":{"$ref":"#/components/responses/Error"},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"410":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/exports/{export_id}/files/{file_index}": {
+      "get": {
+        "operationId": "downloadExportFile",
+        "x-modelship-capability": "download",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TRANSFER_EXPIRED","TRANSFER_RANGE_NOT_SATISFIABLE","TRANSFER_BUSY","INTEGRITY_ERROR","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/ExportId"},{"$ref":"#/components/parameters/FileIndex"},{"name":"Range","in":"header","required":false,"schema":{"type":"string","pattern":"^bytes=[0-9]+-$"}},{"name":"If-Range","in":"header","required":false,"schema":{"type":"string","minLength":1}}],
+        "responses": {"200":{"description":"Full file only when offset is zero","headers":{"ETag":{"required":true,"schema":{"type":"string","pattern":"^\\\"sha256:[0-9a-f]{64}\\\"$"}}},"content":{"application/octet-stream":{"schema":{"type":"string","contentEncoding":"binary"}}}},"206":{"description":"Single continuous range","headers":{"ETag":{"required":true,"schema":{"type":"string","pattern":"^\\\"sha256:[0-9a-f]{64}\\\"$"}},"Content-Range":{"required":true,"schema":{"type":"string","pattern":"^bytes [0-9]+-[0-9]+/[0-9]+$"}}},"content":{"application/octet-stream":{"schema":{"type":"string","contentEncoding":"binary"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"410":{"$ref":"#/components/responses/Error"},"416":{"$ref":"#/components/responses/Error"},"422":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/transfers": {
+      "post": {
+        "operationId": "createTransfer",
+        "x-modelship-capability": "upload",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","STATE_CONFLICT","TRANSFER_OPERATION_LIMIT","TRANSFER_STORAGE_LIMIT","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CreateTransferRequest"}}}},
+        "responses": {"200":{"description":"Idempotent existing transfer or receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"201":{"description":"Placeholder transfer persisted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"},"507":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/transfers/{transfer_id}": {
+      "get": {
+        "operationId": "getTransfer",
+        "x-modelship-capability": "upload",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TRANSFER_EXPIRED","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/TransferId"},{"$ref":"#/components/parameters/Cursor"}],
+        "responses": {"200":{"description":"State, durable offsets, or immutable receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"410":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/transfers/{transfer_id}/manifest/{page_index}": {
+      "put": {
+        "operationId": "putTransferManifestPage",
+        "x-modelship-capability": "upload",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","REMOTE_MANIFEST_INVALID","STATE_CONFLICT","TRANSFER_STORAGE_LIMIT","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/TransferId"},{"name":"page_index","in":"path","required":true,"schema":{"type":"integer","minimum":0,"maximum":4294967295}}],
+        "requestBody": {"required":true,"content":{"application/json":{"schema":{"$ref":"remote-manifest-v1.schema.json"}}}},
+        "responses": {"200":{"description":"Byte-identical replay accepted","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"201":{"description":"Page persisted; final page may create receive task","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"422":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"},"507":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/transfers/{transfer_id}/files/{file_index}": {
+      "patch": {
+        "operationId": "uploadTransferChunk",
+        "x-modelship-capability": "upload",
+        "x-modelship-errors": ["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TRANSFER_OFFSET_CONFLICT","TRANSFER_BUSY","TRANSFER_STORAGE_LIMIT","INTEGRITY_ERROR","REMOTE_CAPABILITY_UNAVAILABLE"],
+        "parameters": [{"$ref":"#/components/parameters/TransferId"},{"$ref":"#/components/parameters/FileIndex"},{"name":"ModelShip-Offset","in":"header","required":true,"schema":{"type":"integer","minimum":0}},{"name":"ModelShip-Length","in":"header","required":true,"schema":{"type":"integer","minimum":1,"maximum":8388608}},{"name":"ModelShip-Chunk-SHA256","in":"header","required":true,"schema":{"type":"string","pattern":"^[0-9a-f]{64}$"}}],
+        "requestBody": {"required":true,"content":{"application/octet-stream":{"schema":{"type":"string","contentEncoding":"binary","maxLength":8388608}}}},
+        "responses": {"200":{"description":"Chunk replay or new durable offset","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ChunkAck"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"422":{"$ref":"#/components/responses/Error"},"429":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"},"507":{"$ref":"#/components/responses/Error"}}
+      }
+    },
+    "/api/v1/transfers/{transfer_id}/commit": {"post":{"operationId":"commitTransfer","x-modelship-capability":"upload","x-modelship-errors":["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","REMOTE_MANIFEST_INVALID","INTEGRITY_ERROR","STATE_CONFLICT","REMOTE_COMMIT_UNKNOWN","REMOTE_CAPABILITY_UNAVAILABLE"],"parameters":[{"$ref":"#/components/parameters/TransferId"}],"responses":{"200":{"description":"Immutable completed receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"202":{"description":"Commit decision persisted or verification in progress","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"422":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}}},
+    "/api/v1/transfers/{transfer_id}/cancel": {"post":{"operationId":"cancelTransfer","x-modelship-capability":"upload","x-modelship-errors":["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TASK_NOT_CANCELABLE","REMOTE_COMMIT_UNKNOWN","REMOTE_CAPABILITY_UNAVAILABLE"],"parameters":[{"$ref":"#/components/parameters/TransferId"}],"responses":{"200":{"description":"Canceled, already canceled, or completed truth","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"202":{"description":"Commit decision requires receipt reconciliation","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}}},
+    "/api/v1/transfers/{transfer_id}/reclaim": {"post":{"operationId":"reclaimTransfer","x-modelship-capability":"upload","x-modelship-errors":["AUTH_REQUIRED","AUTH_EXPIRED","AUTH_REVOKED","SESSION_OWNERSHIP_REQUIRED","TRANSFER_EXPIRED","STATE_CONFLICT","REMOTE_COMMIT_UNKNOWN","REMOTE_CAPABILITY_UNAVAILABLE"],"parameters":[{"$ref":"#/components/parameters/TransferId"}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","additionalProperties":false,"required":["fresh"],"properties":{"fresh":{"type":"boolean"}}}}}},"responses":{"200":{"description":"Rebound to this client node session or reconciled receipt","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"202":{"description":"Commit decision requires receipt reconciliation","content":{"application/json":{"schema":{"$ref":"#/components/schemas/TransferStatus"}}}},"401":{"$ref":"#/components/responses/Error"},"403":{"$ref":"#/components/responses/Error"},"409":{"$ref":"#/components/responses/Error"},"410":{"$ref":"#/components/responses/Error"},"501":{"$ref":"#/components/responses/Error"}}}}
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth":{"type":"http","scheme":"bearer","bearerFormat":"opaque-256-bit"}},
+    "parameters": {
+      "Cursor":{"name":"cursor","in":"query","required":false,"schema":{"type":"string","minLength":1}},
+      "Limit":{"name":"limit","in":"query","required":false,"schema":{"type":"integer","minimum":1,"maximum":256,"default":100}},
+      "ExportId":{"name":"export_id","in":"path","required":true,"schema":{"type":"string","pattern":"^exp_[0-7][0-9A-HJKMNP-TV-Z]{25}$"}},
+      "TransferId":{"name":"transfer_id","in":"path","required":true,"schema":{"type":"string","pattern":"^xfr_[0-7][0-9A-HJKMNP-TV-Z]{25}$"}},
+      "FileIndex":{"name":"file_index","in":"path","required":true,"schema":{"type":"integer","minimum":0,"maximum":99999}}
+    },
+    "responses": {"Error":{"description":"Closed stable error","content":{"application/json":{"schema":{"$ref":"#/components/schemas/ErrorEnvelope"}}}}},
+    "schemas": {
+      "NodeId":{"type":"string","pattern":"^node_[0-9a-f]{64}$"},
+      "ModelId":{"type":"string","pattern":"^mdl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+      "TaskId":{"type":"string","pattern":"^tsk_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+      "OperationId":{"type":"string","pattern":"^op_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+      "Timestamp":{"type":"string","format":"date-time"},
+      "ErrorEnvelope":{"type":"object","additionalProperties":false,"required":["api_version","error"],"properties":{"api_version":{"const":"1"},"error":{"type":"object","additionalProperties":false,"required":["code","message","retryable","retry_after_seconds","details"],"properties":{"code":{"type":"string","pattern":"^[A-Z][A-Z0-9_]*$"},"message":{"type":"string","minLength":1},"retryable":{"type":"boolean"},"retry_after_seconds":{"oneOf":[{"type":"integer","minimum":1},{"type":"null"}]},"details":{"type":"object"}}}}},
+      "InfoResponse":{"type":"object","additionalProperties":false,"required":["api_version","capabilities","node_id","node_public_key","tls_spki_sha256","key_generation","expires_at","nonce","proof"],"properties":{"api_version":{"const":"1"},"capabilities":{"type":"array","uniqueItems":true,"items":{"enum":["info","auth","catalog","export","download","upload"]}},"node_id":{"$ref":"#/components/schemas/NodeId"},"node_public_key":{"type":"string","pattern":"^[0-9a-f]{64}$"},"tls_spki_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"key_generation":{"type":"integer","minimum":1},"expires_at":{"$ref":"#/components/schemas/Timestamp"},"nonce":{"type":"string","pattern":"^[A-Za-z0-9_-]{43}$"},"proof":{"type":"string","pattern":"^[A-Za-z0-9_-]{86}$"}}},
+      "ChallengeRequest":{"type":"object","additionalProperties":false,"required":["client_node_id","client_public_key"],"properties":{"client_node_id":{"$ref":"#/components/schemas/NodeId"},"client_public_key":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+      "ChallengeResponse":{"type":"object","additionalProperties":false,"required":["api_version","challenge_id","nonce","key_generation","expires_at","server_node_id","tls_spki_sha256"],"properties":{"api_version":{"const":"1"},"challenge_id":{"type":"string","pattern":"^chl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"nonce":{"type":"string","pattern":"^[A-Za-z0-9_-]{43}$"},"key_generation":{"type":"integer","minimum":1},"expires_at":{"$ref":"#/components/schemas/Timestamp"},"server_node_id":{"$ref":"#/components/schemas/NodeId"},"tls_spki_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+      "SessionRequest":{"type":"object","additionalProperties":false,"required":["challenge_id","bootstrap_key","client_node_id","client_public_key","client_proof"],"properties":{"challenge_id":{"type":"string","pattern":"^chl_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"bootstrap_key":{"type":"string","pattern":"^msk_[A-Za-z0-9_-]{43}$","writeOnly":true},"client_node_id":{"$ref":"#/components/schemas/NodeId"},"client_public_key":{"type":"string","pattern":"^[0-9a-f]{64}$"},"client_proof":{"type":"string","pattern":"^[A-Za-z0-9_-]{86}$"}}},
+      "SessionResponse":{"type":"object","additionalProperties":false,"required":["api_version","session_id","access_token","revoke_token","expires_at","key_generation"],"properties":{"api_version":{"const":"1"},"session_id":{"type":"string","pattern":"^ses_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"access_token":{"type":"string","minLength":43,"writeOnly":true},"revoke_token":{"type":"string","minLength":43,"writeOnly":true},"expires_at":{"$ref":"#/components/schemas/Timestamp"},"key_generation":{"type":"integer","minimum":1}}},
+      "RevokeRequest":{"type":"object","additionalProperties":false,"required":["session_id","revoke_token"],"properties":{"session_id":{"type":"string","pattern":"^ses_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"revoke_token":{"type":"string","minLength":43,"writeOnly":true}}},
+      "RevokeResponse":{"type":"object","additionalProperties":false,"required":["api_version","session_id","result"],"properties":{"api_version":{"const":"1"},"session_id":{"type":"string","pattern":"^ses_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"result":{"enum":["revoked","already_revoked","expired"]}}},
+      "ModelSummary":{"type":"object","additionalProperties":false,"required":["model_id","name","content_digest","resolved_revision","size_bytes","file_count","origin"],"properties":{"model_id":{"$ref":"#/components/schemas/ModelId"},"name":{"type":"string","minLength":1,"maxLength":128},"content_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"resolved_revision":{"type":"string","minLength":1},"size_bytes":{"type":"integer","minimum":0},"file_count":{"type":"integer","minimum":1,"maximum":100000},"origin":{"oneOf":[{"type":"object","maxProperties":8},{"type":"null"}]}}},
+      "ModelPage":{"type":"object","additionalProperties":false,"required":["api_version","items","next_cursor","set_digest"],"properties":{"api_version":{"const":"1"},"items":{"type":"array","maxItems":256,"items":{"$ref":"#/components/schemas/ModelSummary"}},"next_cursor":{"oneOf":[{"type":"string","minLength":1},{"type":"null"}]},"set_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"}}},
+      "ResolveRequest":{"type":"object","additionalProperties":false,"required":["query","model_id","content_digest","cursor","limit","expected_set_digest"],"properties":{"query":{"oneOf":[{"type":"string","minLength":1},{"type":"null"}]},"model_id":{"oneOf":[{"$ref":"#/components/schemas/ModelId"},{"type":"null"}]},"content_digest":{"oneOf":[{"type":"string","pattern":"^[0-9a-f]{64}$"},{"type":"null"}]},"cursor":{"oneOf":[{"type":"string","minLength":1},{"type":"null"}]},"limit":{"type":"integer","minimum":1,"maximum":256},"expected_set_digest":{"oneOf":[{"type":"string","pattern":"^[0-9a-f]{64}$"},{"type":"null"}]}}},
+      "CreateExportRequest":{"type":"object","additionalProperties":false,"required":["idempotency_key","model_id","expected_content_digest"],"properties":{"idempotency_key":{"type":"string","minLength":1,"maxLength":128},"model_id":{"$ref":"#/components/schemas/ModelId"},"expected_content_digest":{"oneOf":[{"type":"string","pattern":"^[0-9a-f]{64}$"},{"type":"null"}]}}},
+      "ExportStatus":{"type":"object","additionalProperties":false,"required":["api_version","export_id","state","model_id","content_digest","file_count","size_bytes","progress","expires_at","error"],"properties":{"api_version":{"const":"1"},"export_id":{"type":"string","pattern":"^exp_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"state":{"enum":["preparing","ready","failed","released"]},"model_id":{"$ref":"#/components/schemas/ModelId"},"content_digest":{"oneOf":[{"type":"string","pattern":"^[0-9a-f]{64}$"},{"type":"null"}]},"file_count":{"oneOf":[{"type":"integer","minimum":1,"maximum":100000},{"type":"null"}]},"size_bytes":{"oneOf":[{"type":"integer","minimum":0},{"type":"null"}]},"progress":{"type":"object","additionalProperties":false,"required":["bytes_total","bytes_completed","files_total","files_completed"],"properties":{"bytes_total":{"oneOf":[{"type":"integer","minimum":0},{"type":"null"}]},"bytes_completed":{"type":"integer","minimum":0},"files_total":{"oneOf":[{"type":"integer","minimum":0},{"type":"null"}]},"files_completed":{"type":"integer","minimum":0}}},"expires_at":{"$ref":"#/components/schemas/Timestamp"},"error":{"oneOf":[{"$ref":"#/components/schemas/ErrorEnvelope"},{"type":"null"}]}}},
+      "CreateTransferRequest":{"type":"object","additionalProperties":false,"required":["operation_id","idempotency_key","name","content_digest","total_files","total_size_bytes","origin"],"properties":{"operation_id":{"$ref":"#/components/schemas/OperationId"},"idempotency_key":{"type":"string","minLength":1,"maxLength":128},"name":{"type":"string","minLength":1,"maxLength":128},"content_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"total_files":{"type":"integer","minimum":1,"maximum":100000},"total_size_bytes":{"type":"integer","minimum":0},"origin":{"oneOf":[{"type":"object","maxProperties":8},{"type":"null"}]}}},
+      "TransferReceipt":{"type":"object","additionalProperties":false,"required":["operation_id","receive_task_id","model_id","content_digest","committed_at"],"properties":{"operation_id":{"$ref":"#/components/schemas/OperationId"},"receive_task_id":{"$ref":"#/components/schemas/TaskId"},"model_id":{"$ref":"#/components/schemas/ModelId"},"content_digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},"committed_at":{"$ref":"#/components/schemas/Timestamp"}}},
+      "TransferStatus":{"type":"object","additionalProperties":false,"required":["api_version","transfer_id","operation_id","state","receive_task_id","durable_offsets","next_cursor","receipt","expires_at","error"],"properties":{"api_version":{"const":"1"},"transfer_id":{"type":"string","pattern":"^xfr_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"operation_id":{"$ref":"#/components/schemas/OperationId"},"state":{"enum":["awaiting_manifest","receiving","verifying","committing","completed","failed","canceled","expired"]},"receive_task_id":{"oneOf":[{"$ref":"#/components/schemas/TaskId"},{"type":"null"}]},"durable_offsets":{"type":"array","maxItems":256,"items":{"type":"object","additionalProperties":false,"required":["file_index","durable_offset","completed"],"properties":{"file_index":{"type":"integer","minimum":0,"maximum":99999},"durable_offset":{"type":"integer","minimum":0},"completed":{"type":"boolean"}}}},"next_cursor":{"oneOf":[{"type":"string","minLength":1},{"type":"null"}]},"receipt":{"oneOf":[{"$ref":"#/components/schemas/TransferReceipt"},{"type":"null"}]},"expires_at":{"$ref":"#/components/schemas/Timestamp"},"error":{"oneOf":[{"$ref":"#/components/schemas/ErrorEnvelope"},{"type":"null"}]}}},
+      "ChunkAck":{"type":"object","additionalProperties":false,"required":["api_version","transfer_id","file_index","durable_offset","completed","replayed"],"properties":{"api_version":{"const":"1"},"transfer_id":{"type":"string","pattern":"^xfr_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},"file_index":{"type":"integer","minimum":0,"maximum":99999},"durable_offset":{"type":"integer","minimum":0},"completed":{"type":"boolean"},"replayed":{"type":"boolean"}}}
+    }
+  }
+}
